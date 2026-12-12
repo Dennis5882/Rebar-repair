@@ -1,4 +1,5 @@
 import type { ModelCodes } from "./modelMaterial";
+import type { BcDetail } from "./bcDetail";
 import type { BeamPayload, MemberPayload, MemberType, SectorKey } from "../types/rebar";
 import type { ReportRequest } from "./reportArgs";
 import type { StoryStrengthRow } from "./storyStrength";
@@ -164,6 +165,7 @@ export interface BeamDemandPoint {
   ratN?: number;
   ratP?: number;
   ratV?: number;
+  rbr?: BcDetail; // Gen NX detailing values behind CHK_RBR
 }
 export interface BeamDesignResultOk {
   ok: true;

@@ -5,6 +5,7 @@ import { fetchMidas, resolveBase, setCorsPost } from "../server/midas.js";
 import { parseColumnRows, parseWallRows, parseBraceRows } from "../src/lib/memberCheck.js";
 import { buildReportArgument, type ReportRequest } from "../src/lib/reportArgs.js";
 import { parseServiceMoments } from "../src/lib/gbCrack.js";
+import { BC_DETAIL_COLUMNS, bcDetailFromRow, type BcDetail } from "../src/lib/bcDetail.js";
 
 // Reads already-computed Mu/Vu demand from Gen NX's BC-TABLE (manual §55,
 // DESIGN/RC/KDS-41-20-2022/BC-TABLE) — a read of results the user already
@@ -79,10 +80,15 @@ interface DemandPoint {
   ratN?: number;
   ratP?: number;
   ratV?: number;
+  // Gen NX's rebar-detailing values behind CHK_RBR (ρ %, spacing mm, Av/s mm²/mm).
+  rbr?: BcDetail;
 }
 
 // The single-element BC-TABLE request body. Requesting UNIT explicitly makes
-// the response come back in kN·m / kN regardless of the model's display unit.
+// the response come back in kN·mm / kN regardless of the model's display unit.
+// DIST is MM (not M) so the detail spacings and Av/s keep their precision:
+// under M, St_Av_* round to 0 (live 2026-12-13). parseBcTable scales the
+// moments back to kN·m.
 function bcTableBody(elemNums: number | number[]) {
   return {
     Argument: {
@@ -90,13 +96,13 @@ function bcTableBody(elemNums: number | number[]) {
       PRI_SORT: 1,
       ELEMS: { KEYS: Array.isArray(elemNums) ? elemNums : [elemNums] },
       RESULT: 0,
-      UNIT: { FORCE: "KN", DIST: "M" },
+      UNIT: { FORCE: "KN", DIST: "MM" },
       // COMPONENTS is a strict column filter: anything parseBcTable reads must
       // be listed here or BC-TABLE never returns it. The verdict columns were
       // missing from 2026-07-25 to 2026-10-12, so beams only ever showed the
       // in-browser "예상" estimate, never Gen NX's own verdict (found live on a
       // GB model; the same KDS-path table serves GB/T50010-10 results too).
-      COMPONENTS: ["MEMB", "POS", "Neg_Mu", "Pos_Mu", "Sh_Vu", "CHK_STR", "CHK_RBR", "Rat-N", "Rat-P", "Rat-V"],
+      COMPONENTS: ["MEMB", "POS", "Neg_Mu", "Pos_Mu", "Sh_Vu", "CHK_STR", "CHK_RBR", "Rat-N", "Rat-P", "Rat-V", ...BC_DETAIL_COLUMNS],
     },
   };
 }
@@ -149,10 +155,11 @@ function parseBcTable(data: any): Record<SectorKey, DemandPoint> {
     const pos = row[posIdx];
     if (!SECTORS.includes(pos as SectorKey)) continue;
     const point: DemandPoint = {};
+    // Requested in kN·mm (DIST MM) → kN·m.
     const muNeg = readAbsNum(row, negMuIdx);
-    if (muNeg !== undefined) point.muNeg = muNeg;
+    if (muNeg !== undefined) point.muNeg = muNeg / 1000;
     const muPos = readAbsNum(row, posMuIdx);
-    if (muPos !== undefined) point.muPos = muPos;
+    if (muPos !== undefined) point.muPos = muPos / 1000;
     const vu = readAbsNum(row, vuIdx);
     if (vu !== undefined) point.vu = vu;
     const chk = readStr(row, chkIdx);
@@ -165,6 +172,8 @@ function parseBcTable(data: any): Record<SectorKey, DemandPoint> {
     if (ratP !== undefined) point.ratP = ratP;
     const ratV = readAbsNum(row, ratVIdx);
     if (ratV !== undefined) point.ratV = ratV;
+    const rbr = bcDetailFromRow(head, row);
+    if (rbr) point.rbr = rbr;
     out[pos as SectorKey] = point;
   }
   return out;

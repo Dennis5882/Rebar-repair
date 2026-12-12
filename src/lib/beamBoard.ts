@@ -5,6 +5,7 @@ import { faceSteel } from "./beamSteel";
 import { barArea_mm2, flexuralCapacity, shearCapacity, type RcFormulaFamily } from "./rcBeamCheck";
 import { toModelDiameter } from "../data/rcCodePresets";
 import type { SectorFormValues } from "./beamRebarForm";
+import type { BcDetail } from "./bcDetail";
 
 // Per-section capacity + OK/NG judgment for the BEAM board. Reuses the exact
 // same verified capacity formulas the single-beam check panel uses
@@ -24,6 +25,7 @@ export interface SectorDemand {
   ratN?: number;
   ratP?: number;
   ratV?: number;
+  rbr?: BcDetail; // Gen NX detailing values behind CHK_RBR (ρ, spacing, Av/s)
 }
 export type DemandBySector = Partial<Record<SectorKey, SectorDemand>>;
 

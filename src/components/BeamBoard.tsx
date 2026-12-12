@@ -22,6 +22,8 @@ import { gbBeamDetailing } from "../lib/gbDetailing";
 import { twBeamDetailing } from "../lib/twDetailing";
 import { DevLengthBlock } from "./DevLengthBlock";
 import { CrackBlock } from "./CrackBlock";
+import { GenDetailBlock } from "./GenDetailBlock";
+import { GEN_COVERED_KINDS } from "../lib/bcDetail";
 import { beamPingfa, beamPingfaLine, type BeamPingfa } from "../lib/pingfa";
 import { toModelDiameter } from "../data/rcCodePresets";
 import type { IssueBase } from "../lib/detailIssues";
@@ -38,7 +40,8 @@ import { SECTORS, type SectorKey } from "../types/rebar";
 type ShownIssue = IssueBase & { sectors: SectorKey[]; msgKey: string };
 // complete=false: GB strength-dependent rules were skipped (grade outside the
 // GB tables), so the panel must not say "all rules met".
-type ShownDetail = { issues: ShownIssue[]; complete: boolean };
+// genCovered: the items Gen NX's CHK_RBR also checks were dropped (its values are shown instead).
+type ShownDetail = { issues: ShownIssue[]; complete: boolean; genCovered?: boolean };
 
 // The BEAM tab's primary interface: every beam section on one board (row =
 // section), with live φMn/φVn OK-NG judgment and inline editing — see
@@ -254,6 +257,9 @@ export function BeamBoard() {
     return out;
   }, [family, order, rows, mat, materialDB, demand]);
 
+  // Gen NX detail values exist for a saved (clean) row → shown in the drawer.
+  const genDetailShown = (sid: string) => !rows[sid]?.dirty && SECTORS.some((k) => demand[sid]?.[k]?.rbr);
+
   // Rebar-detailing warnings — KDS (stirrup spacing, Av,min, 1.2Mcr) or GB
   // (ρmin, 表9.2.9 spacing, ρsv, diameters). Advisory, never folded into OK/NG.
   const detailing = useMemo(() => {
@@ -263,18 +269,24 @@ export function BeamBoard() {
       const r = rows[sid];
       if (!r) continue;
       const args = [mat, materialDB, n(r.b), n(r.h), n(r.dt), n(r.db), r.sectors, demand[sid] || {}] as const;
+      // Once Gen NX's own detail values are on screen (saved + re-checked row),
+      // drop the app warnings that duplicate a CHK_RBR item; they stay as the
+      // preview before a save/re-check.
+      const covered = genDetailShown(sid) ? GEN_COVERED_KINDS[family] : null;
+      const keep = <T extends { kind: string }>(d: T) => !covered?.has(d.kind);
       if (family === "KDS") {
-        const issues = kdsBeamDetailing(...args).map((d) => ({ ...d, msgKey: d.kind === "sMax" && d.halved ? "board.detail.sMaxHalved" : `board.detail.${d.kind}` }));
-        out[sid] = { issues, complete: true };
+        const issues = kdsBeamDetailing(...args).filter(keep).map((d) => ({ ...d, msgKey: d.kind === "sMax" && d.halved ? "board.detail.sMaxHalved" : `board.detail.${d.kind}` }));
+        out[sid] = { issues, complete: true, genCovered: !!covered };
       } else if (family === "TWN_ACI") {
-        const issues = twBeamDetailing(...args, twSmf).map((d) => ({ ...d, msgKey: `board.twDetail.${d.kind}` }));
-        out[sid] = { issues, complete: true };
+        const issues = twBeamDetailing(...args, twSmf).filter(keep).map((d) => ({ ...d, msgKey: `board.twDetail.${d.kind}` }));
+        out[sid] = { issues, complete: true, genCovered: !!covered };
       } else {
         const gb = gbBeamDetailing(...args, gbGrade || undefined);
-        out[sid] = { issues: gb.issues.map((d) => ({ ...d, msgKey: `board.gbDetail.${d.kind}` })), complete: gb.complete };
+        out[sid] = { issues: gb.issues.filter(keep).map((d) => ({ ...d, msgKey: `board.gbDetail.${d.kind}` })), complete: gb.complete, genCovered: !!covered };
       }
     }
     return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [family, order, rows, mat, materialDB, demand, gbGrade, twSmf]);
 
   // 平法 (22G101-1) notation — GB models only; adds one board column.
@@ -1014,6 +1026,9 @@ export function BeamBoard() {
               </div>
             )}
 
+            {/* --- Gen NX's own detailing values (CHK_RBR), saved + re-checked rows --- */}
+            {selectedSid && genDetailShown(selectedSid) && <GenDetailBlock demand={demand[selectedSid] || {}} />}
+
             {/* --- detailing rules (advisory; KDS or GB models) --- */}
             {(family === "KDS" || family === "GB" || family === "TWN_ACI") && selectedSid && detailing[selectedSid] && (
               <div className="judge-block detail-block">
@@ -1032,6 +1047,7 @@ export function BeamBoard() {
                     ))}
                   </ul>
                 )}
+                {detailing[selectedSid].genCovered && <div className="hint detail-note">{t("board.gd.coveredNote")}</div>}
                 <div className="hint detail-note">
                   {family === "TWN_ACI" ? t(twSmf ? "board.twDetailNoteSmf" : "board.twDetailNote") : family !== "GB" ? t("board.detailNote") : gbGrade ? t("board.gbDetailNoteSeis", { grade: t(`designCode.gbGrade${gbGrade}`) }) : t("board.gbDetailNote")}
                 </div>
