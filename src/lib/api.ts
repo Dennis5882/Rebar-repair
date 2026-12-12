@@ -1,3 +1,4 @@
+import type { ModelCodes } from "./modelMaterial";
 import type { BeamPayload, MemberPayload, MemberType, SectorKey } from "../types/rebar";
 import type { ReportRequest } from "./reportArgs";
 import type { StoryStrengthRow } from "./storyStrength";
@@ -294,6 +295,12 @@ export function getProjectGeometry(conn: ConnInfo): Promise<ProjectGeometryResul
 
 export function getModelUnit(conn: ConnInfo): Promise<UnitResult> {
   return post<UnitResult>("/api/model", { action: "unit", ...conn });
+}
+
+// The open model's design code, MATD rebar codes and stored bar names
+// (src/lib/modelMaterial.ts picks the material DB from them).
+export function getModelCodes(conn: ConnInfo): Promise<({ ok: true } & ModelCodes) | ApiError> {
+  return post("/api/model", { action: "codes", ...conn });
 }
 
 // Batch demand fetch for the whole board — one representative element per

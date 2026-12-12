@@ -65,7 +65,7 @@ from the old date-keyed entries (ids `dYYMMDD` kept).
 Tests cover the pure conversion/math helpers only (no live API): `keyRange`,
 `beamRebarForm`, `columnRebarForm`, `wallRebarForm`, `rcBeamCheck`, `beamBoard`
 (`genVerdictFromDemand`), `memberCheck` (`memberVerdictFromRows` + the CC/WC/BRC
-table parsers), `rcCodePresets` (live-verified GB bar labels), `beamSteel` (2-layer As/centroid, GB layer gap), `kdsDetailing` (KDS stirrup spacing / Av,min / 1.2Mcr), `gbDetailingPingfa` (GB detailing + 平法), `gbSeismic` (GB seismic-grade tables + column/wall evaluators), `gbCrack` (GB 50010 7.1.2 crack width + BEAMFORCE parser), `gbMemberClass` (column position + 底部加强部位), `storyStrength` (CAPACITY_IRREGULARITY parser + JGJ 3 3.5.3 verdict), `wallSvg` (END_REBAR.NUM drawn per end). Add a test
+table parsers), `rcCodePresets` (live-verified GB bar labels), `beamSteel` (2-layer As/centroid, GB layer gap), `kdsDetailing` (KDS stirrup spacing / Av,min / 1.2Mcr), `gbDetailingPingfa` (GB detailing + 平法), `gbSeismic` (GB seismic-grade tables + column/wall evaluators), `gbCrack` (GB 50010 7.1.2 crack width + BEAMFORCE parser), `gbMemberClass` (column position + 底部加强部位), `storyStrength` (CAPACITY_IRREGULARITY parser + JGJ 3 3.5.3 verdict), `wallSvg` (END_REBAR.NUM drawn per end), `modelMaterial` (bar family → material DB). Add a test
 alongside when you touch one of these. `apiLayout`
 guards the function budget structurally (no subdirs / no helper files / ≤11
 route files under `api/`).
@@ -275,6 +275,11 @@ route files under `api/`).
     - A wrong bar label now answers **HTTP 400** "Wrong Field" (2026: HTTP 200). `/ope/LCOM-CONC` still
       generates the KDS combos.
   - `CAPACITY_IRREGULARITY`, the `*-REPORT` exports and the bar-label/unit reads are unchanged.
+- **Design code + rebar DB follow the model (v1.12.0)**: on connect, `api/model.ts` action `codes` reads
+  `/db/DCON`, `/db/MATD` REBAR_CODENAME and the bar NAMEs stored in REB*. `src/lib/modelMaterial.ts` then picks
+  the material DB in this order: bar-name family → MATD code (D = KS/CNS/JIS, P = EN/BS tie-break) → the design
+  code's default. The concrete standard is NOT the bar family: a `KS19(RC)` model took only GB `d20`.
+  `DesignCodeContext.applyModelCodes` sets both values, and the panel warns when a hand pick differs.
 - **Themes**: dark/light/teal via `<html data-theme>` (`src/lib/theme.ts`, key `rebar_theme`, inline script
   in `index.html`); tokens in `style.css`, `--on-accent` for text on the accent.
 

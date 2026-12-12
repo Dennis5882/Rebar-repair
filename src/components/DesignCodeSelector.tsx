@@ -16,7 +16,7 @@ const MATERIAL_DB_KEYS = Object.keys(MATERIAL_DBS);
 // the material dropdown here can be overridden away from its default.
 export function DesignCodeSelector() {
   const { t } = useI18n();
-  const { designCode, setDesignCode, materialDB, setMaterialDB, isOverride, gbGrade, setGbGrade, gbSystem, setGbSystem, twSmf, setTwSmf, stressUnit, setStressUnit } = useDesignCode();
+  const { modelInfo, designCode, setDesignCode, materialDB, setMaterialDB, isOverride, gbGrade, setGbGrade, gbSystem, setGbSystem, twSmf, setTwSmf, stressUnit, setStressUnit } = useDesignCode();
   const isGb = rcCheckFamily(designCode) === "GB";
   const isTw = rcCheckFamily(designCode) === "TWN_ACI";
 
@@ -97,6 +97,36 @@ export function DesignCodeSelector() {
           <div className="hint" style={{ marginTop: 0 }}>{t("designCode.twSeismicHint")}</div>
         </>
       )}
+      {modelInfo && (modelInfo.dgnCode || modelInfo.materialDB) && (() => {
+        const codeDiff = modelInfo.knownCode && modelInfo.dgnCode !== designCode;
+        const dbDiff = !!modelInfo.materialDB && modelInfo.materialDB !== materialDB;
+        return (
+          <div className={"hint" + (codeDiff || dbDiff ? " warn" : "")} style={{ marginTop: 0 }}>
+            {t("designCode.fromModel", {
+              code: modelInfo.dgnCode || "—",
+              db: modelInfo.materialDB ? MATERIAL_DBS[modelInfo.materialDB]?.label ?? modelInfo.materialDB : "—",
+            })}
+            {modelInfo.basis && <> {t(`designCode.fromModelBasis.${modelInfo.basis}`, { evidence: modelInfo.evidence })}</>}
+            {modelInfo.dgnCode && !modelInfo.knownCode && <> {t("designCode.modelCodeUnlisted")}</>}
+            {(codeDiff || dbDiff) && (
+              <>
+                {" "}{t("designCode.modelMismatch")}{" "}
+                <button
+                  type="button"
+                  className="btn"
+                  style={{ padding: "2px 8px", fontSize: 11 }}
+                  onClick={() => {
+                    if (codeDiff) setDesignCode(modelInfo.dgnCode);
+                    if (modelInfo.materialDB) setMaterialDB(modelInfo.materialDB);
+                  }}
+                >
+                  {t("designCode.useModelBtn")}
+                </button>
+              </>
+            )}
+          </div>
+        );
+      })()}
       {isOverride ? (
         <div className="hint" style={{ marginTop: 0 }}>
           {t("designCode.overrideHint")}{" "}

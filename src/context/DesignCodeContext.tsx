@@ -2,8 +2,15 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { useI18n } from "../i18n/useI18n";
 import type { LangCode } from "../i18n/types";
 import { DEFAULT_LANG } from "../i18n/types";
-import { defaultMaterialDB, getBars, isOverride as isOverrideFn, type RebarSize } from "../data/rcCodePresets";
+import { DESIGN_CODE_ORDER, defaultMaterialDB, getBars, isOverride as isOverrideFn, type RebarSize } from "../data/rcCodePresets";
 import type { GbSystem, SeismicGrade } from "../lib/gbSeismic";
+import { detectMaterialDb, type DetectedMaterial, type ModelCodes } from "../lib/modelMaterial";
+
+// What the connected model itself uses (read on connect); null before that.
+export interface ModelCodeInfo extends DetectedMaterial {
+  dgnCode: string;
+  knownCode: boolean; // the model's design code is one this app lists
+}
 
 interface DesignCodeContextValue {
   designCode: string;
@@ -31,6 +38,10 @@ interface DesignCodeContextValue {
   // display/input conversion with the code's own ×10 pairing (280 ↔ 28 MPa).
   stressUnit: "MPa" | "kgf/cm2";
   setStressUnit: (u: "MPa" | "kgf/cm2") => void;
+  // Follow the connected model: set the design code and material DB to what
+  // it uses (see src/lib/modelMaterial.ts) and remember it for the panel.
+  modelInfo: ModelCodeInfo | null;
+  applyModelCodes: (m: ModelCodes) => void;
 }
 
 const DesignCodeContext = createContext<DesignCodeContextValue | null>(null);
@@ -145,12 +156,28 @@ export function DesignCodeProvider({ children }: { children: ReactNode }) {
     writeSession("stressUnit", u);
   }, []);
 
+  const [modelInfo, setModelInfo] = useState<ModelCodeInfo | null>(null);
+  const applyModelCodes = useCallback((m: ModelCodes) => {
+    const det = detectMaterialDb(m);
+    const knownCode = !!DESIGN_CODE_ORDER.includes(m.dgnCode);
+    setModelInfo({ ...det, dgnCode: m.dgnCode, knownCode });
+    if (knownCode) {
+      setUserChangedCode(true);
+      setDesignCodeState(m.dgnCode);
+      writeSession("designCode", m.dgnCode);
+    }
+    if (det.materialDB) {
+      setMaterialDBState(det.materialDB);
+      writeSession("materialDB", det.materialDB);
+    }
+  }, []);
+
   const bars = useMemo(() => (materialDB ? getBars(materialDB) : []), [materialDB]);
   const overridden = useMemo(() => isOverrideFn(designCode, materialDB), [designCode, materialDB]);
 
   const value = useMemo<DesignCodeContextValue>(
-    () => ({ designCode, setDesignCode, materialDB, setMaterialDB, isOverride: overridden, bars, gbGrade, setGbGrade, gbSystem, setGbSystem, twSmf, setTwSmf, stressUnit, setStressUnit }),
-    [designCode, setDesignCode, materialDB, setMaterialDB, overridden, bars, gbGrade, setGbGrade, gbSystem, setGbSystem, twSmf, setTwSmf, stressUnit, setStressUnit]
+    () => ({ designCode, setDesignCode, materialDB, setMaterialDB, isOverride: overridden, bars, gbGrade, setGbGrade, gbSystem, setGbSystem, twSmf, setTwSmf, stressUnit, setStressUnit, modelInfo, applyModelCodes }),
+    [designCode, setDesignCode, materialDB, setMaterialDB, overridden, bars, gbGrade, setGbGrade, gbSystem, setGbSystem, twSmf, setTwSmf, stressUnit, setStressUnit, modelInfo, applyModelCodes]
   );
 
   return <DesignCodeContext.Provider value={value}>{children}</DesignCodeContext.Provider>;

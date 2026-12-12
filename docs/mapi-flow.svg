@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1097" viewBox="0 0 1640 1097"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs><rect x="0" y="0" width="1640" height="1097" fill="#f6f7fb"/>
+<text x="40.0" y="50.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="24" fill="#1e293b" font-weight="700" text-anchor="start">QuickRebar NX API — MIDAS Gen NX MAPI 사용 흐름</text>
+<text x="40.0" y="76.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" fill="#64748b" font-weight="400" text-anchor="start">보·기둥·벽·가새 배근을 MAPI로 읽고 고친 뒤, Gen NX 설계 검토 결과를 읽는다.  {RC} = /DESIGN/RC/KDS-41-20-2022 (모든 기준 공용 경로)  ·  v1.12.0 · 2026-12-12</text>
+<rect x="1480.2" y="38.0" width="14.0" height="14.0" rx="3" fill="#64748b"/>
+<text x="1500.2" y="50.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">앱 계산(API 없음)</text>
+<rect x="1358.5" y="38.0" width="14.0" height="14.0" rx="3" fill="#dc2626"/>
+<text x="1378.5" y="50.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">번호 지정 삭제</text>
+<rect x="1221.2" y="38.0" width="14.0" height="14.0" rx="3" fill="#ea7317"/>
+<text x="1241.2" y="50.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">쓰기(POST/PUT)</text>
+<rect x="1155.2" y="38.0" width="14.0" height="14.0" rx="3" fill="#2563eb"/>
+<text x="1175.2" y="50.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">읽기</text>
+<rect x="40.0" y="100.0" width="275.2" height="62.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="40.0" y="100.0" width="5.0" height="62.0" rx="2" fill="#1e3a8a"/>
+<text x="58.0" y="126.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#1e293b" font-weight="700" text-anchor="start">사용자</text>
+<text x="58.0" y="147.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">브라우저 · 본인 MAPI Key</text>
+<rect x="361.2" y="100.0" width="275.2" height="62.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="361.2" y="100.0" width="5.0" height="62.0" rx="2" fill="#1e3a8a"/>
+<text x="379.2" y="126.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#1e293b" font-weight="700" text-anchor="start">React 앱</text>
+<text x="379.2" y="147.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">보드 화면 · 예상 판정·상세 경고 계산</text>
+<line x1="319.2" y1="131.0" x2="357.2" y2="131.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="682.4" y="100.0" width="275.2" height="62.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="682.4" y="100.0" width="5.0" height="62.0" rx="2" fill="#1e3a8a"/>
+<text x="700.4" y="126.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#1e293b" font-weight="700" text-anchor="start">Vercel 함수 8개</text>
+<text x="700.4" y="147.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">api/*.ts · 요청 중계</text>
+<line x1="640.4" y1="131.0" x2="678.4" y2="131.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="1003.6" y="100.0" width="275.2" height="62.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="1003.6" y="100.0" width="5.0" height="62.0" rx="2" fill="#1e3a8a"/>
+<text x="1021.6" y="126.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#1e293b" font-weight="700" text-anchor="start">MAPI</text>
+<text x="1021.6" y="147.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">moa-engineers.midasit.com/gen</text>
+<line x1="961.6" y1="131.0" x2="999.6" y2="131.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="1324.8" y="100.0" width="275.2" height="62.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="1324.8" y="100.0" width="5.0" height="62.0" rx="2" fill="#1e3a8a"/>
+<text x="1342.8" y="126.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#1e293b" font-weight="700" text-anchor="start">Gen NX 모델</text>
+<text x="1342.8" y="147.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">열린 문서 · 앱은 저장하지 않음</text>
+<line x1="1282.8" y1="131.0" x2="1320.8" y2="131.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1600.0" y="182.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="end">키는 브라우저 sessionStorage에만 두고 요청마다 MAPI-Key 헤더로 보낸다(서버 저장 없음)</text>
+<rect x="40.0" y="215.0" width="249.2" height="356.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="40.0" y="215.0" width="249.2" height="46.0" rx="8" fill="#eef2fb"/>
+<rect x="40.0" y="253.0" width="249.2" height="8.0" rx="0" fill="#eef2fb"/>
+<text x="54.0" y="244.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12" fill="#1e3a8a" font-weight="700" text-anchor="start">00</text>
+<text x="77.2" y="245.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#1e293b" font-weight="700" text-anchor="start">연결·모델 읽기</text>
+<rect x="52.0" y="278.0" width="31.3" height="18.0" rx="4" fill="#2563eb"/>
+<text x="67.7" y="291.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">GET</text>
+<text x="90.3" y="291.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">/mapikey/verify</text>
+<text x="54.0" y="309.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">키 확인</text>
+<rect x="52.0" y="320.0" width="31.3" height="18.0" rx="4" fill="#2563eb"/>
+<text x="67.7" y="333.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">GET</text>
+<text x="90.3" y="333.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">/db/UNIT</text>
+<text x="54.0" y="351.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">길이 단위 → 화면은 mm로 환산</text>
+<rect x="52.0" y="362.0" width="31.3" height="18.0" rx="4" fill="#2563eb"/>
+<text x="67.7" y="375.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">GET</text>
+<text x="90.3" y="375.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">/db/ELEM · NODE · SECT</text>
+<text x="54.0" y="393.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">단면별 요소 목록</text>
+<text x="54.0" y="409.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">부재 방향으로 보·기둥 구분</text>
+<rect x="52.0" y="420.0" width="31.3" height="18.0" rx="4" fill="#2563eb"/>
+<text x="67.7" y="433.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">GET</text>
+<text x="90.3" y="433.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">{RC}/MBTP</text>
+<text x="54.0" y="451.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">부재 유형(가새를 보에서 제외)</text>
+<rect x="52.0" y="462.0" width="31.3" height="18.0" rx="4" fill="#2563eb"/>
+<text x="67.7" y="475.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">GET</text>
+<text x="90.3" y="475.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">/db/STOR · THIK · WMAK</text>
+<text x="54.0" y="493.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">벽 ID·층·두께·Wall Mark</text>
+<rect x="52.0" y="504.0" width="31.3" height="18.0" rx="4" fill="#2563eb"/>
+<text x="67.7" y="517.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">GET</text>
+<text x="90.3" y="517.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">/db/MATL · CONS · LCOM-GEN</text>
+<text x="54.0" y="535.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">프로젝트 요약·3D 형상</text>
+<line x1="290.2" y1="238.0" x2="301.2" y2="238.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="302.2" y="215.0" width="249.2" height="356.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="302.2" y="215.0" width="249.2" height="46.0" rx="8" fill="#eef2fb"/>
+<rect x="302.2" y="253.0" width="249.2" height="8.0" rx="0" fill="#eef2fb"/>
+<text x="316.2" y="244.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12" fill="#1e3a8a" font-weight="700" text-anchor="start">01</text>
+<text x="339.4" y="245.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#1e293b" font-weight="700" text-anchor="start">배근 읽기·저장</text>
+<rect x="314.2" y="278.0" width="31.3" height="18.0" rx="4" fill="#2563eb"/>
+<text x="329.8" y="291.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">GET</text>
+<text x="352.5" y="291.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">{RC}/REBB · REBC · REBR</text>
+<text x="316.2" y="309.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">보·기둥·가새: 단면 번호 키</text>
+<rect x="314.2" y="320.0" width="31.3" height="18.0" rx="4" fill="#2563eb"/>
+<text x="329.8" y="333.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">GET</text>
+<text x="352.5" y="333.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">{RC}/REBW</text>
+<text x="316.2" y="351.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">벽: Wall ID 키, 세그먼트 여러 개</text>
+<rect x="314.2" y="362.0" width="24.5" height="18.0" rx="4" fill="#64748b"/>
+<text x="326.4" y="375.5" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">앱</text>
+<text x="345.7" y="375.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">보드 편집</text>
+<text x="316.2" y="393.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">mm 입력, 2단 철근</text>
+<text x="316.2" y="409.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">저장 전 검사</text>
+<rect x="314.2" y="420.0" width="31.3" height="18.0" rx="4" fill="#ea7317"/>
+<text x="329.8" y="433.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">PUT</text>
+<text x="352.5" y="433.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">{RC}/REB* {Assign}</text>
+<text x="316.2" y="451.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">단면(벽 ID) 한 건</text>
+<text x="316.2" y="467.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">모델 단위로 환산해 저장</text>
+<line x1="552.3" y1="238.0" x2="563.3" y2="238.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="564.3" y="215.0" width="249.2" height="356.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="564.3" y="215.0" width="249.2" height="46.0" rx="8" fill="#eef2fb"/>
+<rect x="564.3" y="253.0" width="249.2" height="8.0" rx="0" fill="#eef2fb"/>
+<text x="578.3" y="244.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12" fill="#1e3a8a" font-weight="700" text-anchor="start">02</text>
+<text x="601.5" y="245.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#1e293b" font-weight="700" text-anchor="start">해석</text>
+<rect x="576.3" y="278.0" width="37.1" height="18.0" rx="4" fill="#ea7317"/>
+<text x="594.9" y="291.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">POST</text>
+<text x="620.4" y="291.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">/doc/ANAL</text>
+<text x="578.3" y="309.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">&quot;해석 실행&quot; 버튼</text>
+<text x="578.3" y="325.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">배근 저장 후 필요</text>
+<line x1="814.5" y1="238.0" x2="825.5" y2="238.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="826.5" y="215.0" width="249.2" height="356.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="826.5" y="215.0" width="249.2" height="46.0" rx="8" fill="#eef2fb"/>
+<rect x="826.5" y="253.0" width="249.2" height="8.0" rx="0" fill="#eef2fb"/>
+<text x="840.5" y="244.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12" fill="#1e3a8a" font-weight="700" text-anchor="start">03</text>
+<text x="863.7" y="245.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#1e293b" font-weight="700" text-anchor="start">설계 검토 결과</text>
+<rect x="838.5" y="278.0" width="37.1" height="18.0" rx="4" fill="#ea7317"/>
+<text x="857.0" y="291.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">POST</text>
+<text x="882.6" y="291.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">{RC}/BC·CC·WC·BRC-ANAL</text>
+<text x="840.5" y="309.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">재검토(전체 또는 단면 하나)</text>
+<text x="840.5" y="325.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">2027: KDS 모델만 실행, 그 외 400은 무시</text>
+<rect x="838.5" y="336.0" width="37.1" height="18.0" rx="4" fill="#ea7317"/>
+<text x="857.0" y="349.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">POST</text>
+<text x="882.6" y="349.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">{RC}/BC-TABLE</text>
+<text x="840.5" y="367.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">요소 50개씩 한 번에</text>
+<text x="840.5" y="383.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">MEMB로 나눠 I·M·J 판정</text>
+<rect x="838.5" y="394.0" width="37.1" height="18.0" rx="4" fill="#ea7317"/>
+<text x="857.0" y="407.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">POST</text>
+<text x="882.6" y="407.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">{RC}/CC·WC·BRC-TABLE</text>
+<text x="840.5" y="425.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">단면·벽 ID별 최악값</text>
+<rect x="838.5" y="436.0" width="24.5" height="18.0" rx="4" fill="#64748b"/>
+<text x="850.7" y="449.5" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">앱</text>
+<text x="870.0" y="449.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">보 예상 판정</text>
+<text x="840.5" y="467.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">Gen NX 결과 없을 때·저장 전</text>
+<text x="840.5" y="483.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">KDS·TWN·GB 식</text>
+<rect x="838.5" y="494.0" width="24.5" height="18.0" rx="4" fill="#64748b"/>
+<text x="850.7" y="507.5" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">앱</text>
+<text x="870.0" y="507.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">상세 경고 ⚠</text>
+<text x="840.5" y="525.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">KDS·대만·GB 조항</text>
+<text x="840.5" y="541.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">OK/NG에는 반영 안 함</text>
+<line x1="1076.7" y1="238.0" x2="1087.7" y2="238.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="1088.7" y="215.0" width="249.2" height="356.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="1088.7" y="215.0" width="249.2" height="46.0" rx="8" fill="#eef2fb"/>
+<rect x="1088.7" y="253.0" width="249.2" height="8.0" rx="0" fill="#eef2fb"/>
+<text x="1102.7" y="244.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12" fill="#1e3a8a" font-weight="700" text-anchor="start">04</text>
+<text x="1125.9" y="245.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#1e293b" font-weight="700" text-anchor="start">사용하중·층 강도</text>
+<rect x="1100.7" y="278.0" width="31.3" height="18.0" rx="4" fill="#2563eb"/>
+<text x="1116.3" y="291.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">GET</text>
+<text x="1139.0" y="291.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">/db/LCOM-CONC</text>
+<text x="1102.7" y="309.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">SERVICE 조합 목록</text>
+<rect x="1100.7" y="320.0" width="37.1" height="18.0" rx="4" fill="#ea7317"/>
+<text x="1119.2" y="333.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">POST</text>
+<text x="1144.8" y="333.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">/post/TABLE</text>
+<text x="1102.7" y="351.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">BEAMFORCE My, &quot;이름(CBC)&quot;</text>
+<text x="1102.7" y="367.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">→ GB 균열폭 (7.1.2)</text>
+<rect x="1100.7" y="378.0" width="37.1" height="18.0" rx="4" fill="#ea7317"/>
+<text x="1119.2" y="391.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">POST</text>
+<text x="1144.8" y="391.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">/post/TABLE</text>
+<text x="1102.7" y="409.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">CAPACITY_IRREGULARITY</text>
+<text x="1102.7" y="425.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">층 전단강도비 (GB: JGJ 3 3.5.3)</text>
+<line x1="1338.8" y1="238.0" x2="1349.8" y2="238.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="1350.8" y="215.0" width="249.2" height="356.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="1350.8" y="215.0" width="249.2" height="46.0" rx="8" fill="#eef2fb"/>
+<rect x="1350.8" y="253.0" width="249.2" height="8.0" rx="0" fill="#eef2fb"/>
+<text x="1364.8" y="244.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12" fill="#1e3a8a" font-weight="700" text-anchor="start">05</text>
+<text x="1388.0" y="245.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#1e293b" font-weight="700" text-anchor="start">계산서 출력</text>
+<rect x="1362.8" y="278.0" width="37.1" height="18.0" rx="4" fill="#ea7317"/>
+<text x="1381.4" y="291.5" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">POST</text>
+<text x="1406.9" y="291.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="start">{RC}/BC·CC·BRC·WC-REPORT</text>
+<text x="1364.8" y="309.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">Graphic·Detail·Summary·PMCurve</text>
+<text x="1364.8" y="325.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#64748b" font-weight="400" text-anchor="start">파일은 Gen NX PC에 저장</text>
+<text x="40.0" y="597.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#64748b" font-weight="400" text-anchor="start">화면 탭: 보 → 기둥 → 벽 → 가새 → 프로젝트 리뷰. 각 보드는 저장 → 해석 실행 → 재검토 순서이며, &quot;전체 불러오기&quot;는 00·03·04의 읽기를 한 번에 한다.</text>
+<text x="40.0" y="629.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#1e293b" font-weight="700" text-anchor="start">Gen NX에 내장된 설계 코드를 어디에 쓰는가</text>
+<text x="364.6" y="629.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">OK/NG는 Gen NX 설계 검토가 정한다. 앱 계산은 미리보기와 참고용 경고에만 쓴다.</text>
+<rect x="40.0" y="645.0" width="380.2" height="208.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="40.0" y="645.0" width="380.2" height="4.0" rx="2" fill="#15803d"/>
+<rect x="317.2" y="660.0" width="91.0" height="20.0" rx="10" fill="#15803d"/>
+<text x="362.7" y="674.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">내장 코드 사용</text>
+<text x="54.0" y="675.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14.5" fill="#1e293b" font-weight="700" text-anchor="start">설계 검토 OK/NG</text>
+<text x="54.0" y="699.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#15803d" font-weight="700" text-anchor="start">KDS 41 20 · TWN-USD112 · GB/T50010-10</text>
+<text x="54.0" y="725.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e3a8a" font-weight="700" text-anchor="start">어디</text>
+<text x="128.4" y="725.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">{RC}/*-ANAL + *-TABLE (모델의 /db/DCON 기준)</text>
+<text x="54.0" y="746.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e3a8a" font-weight="700" text-anchor="start">Gen이 계산</text>
+<text x="128.4" y="746.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">CHK_STR·CHK_RBR, 검토비 Rat-*, Mu·Vu</text>
+<text x="54.0" y="767.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e3a8a" font-weight="700" text-anchor="start">앱</text>
+<text x="128.4" y="767.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">판정을 그대로 표시, &quot;Gen NX&quot; 배지</text>
+<text x="54.0" y="788.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e3a8a" font-weight="700" text-anchor="start">2027</text>
+<text x="128.4" y="788.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">표를 읽을 때 현재 배근·해석으로 다시 계산</text>
+<rect x="433.2" y="645.0" width="380.2" height="208.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="433.2" y="645.0" width="380.2" height="4.0" rx="2" fill="#15803d"/>
+<rect x="710.5" y="660.0" width="91.0" height="20.0" rx="10" fill="#15803d"/>
+<text x="756.0" y="674.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">내장 코드 사용</text>
+<text x="447.2" y="675.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14.5" fill="#1e293b" font-weight="700" text-anchor="start">계산서</text>
+<text x="447.2" y="699.0" font-family="Consolas,'D2Coding','Menlo',monospace" font-size="12.5" fill="#15803d" font-weight="700" text-anchor="start">{RC}/*-REPORT</text>
+<text x="447.2" y="725.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e3a8a" font-weight="700" text-anchor="start">어디</text>
+<text x="521.7" y="725.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">부재별 REPORT, PROP·MEMB·WID 단위</text>
+<text x="447.2" y="746.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e3a8a" font-weight="700" text-anchor="start">Gen이 만듦</text>
+<text x="521.7" y="746.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">기준별 계산서 파일(.txt·.jpg 등)</text>
+<text x="447.2" y="767.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e3a8a" font-weight="700" text-anchor="start">주의</text>
+<text x="521.7" y="767.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">EXPORT_PATH는 슬래시(/), 폴더가 있어야 함</text>
+<rect x="826.5" y="645.0" width="380.2" height="208.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="826.5" y="645.0" width="380.2" height="4.0" rx="2" fill="#64748b"/>
+<rect x="1092.7" y="660.0" width="102.0" height="20.0" rx="10" fill="#64748b"/>
+<text x="1143.7" y="674.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">내장 코드 미사용</text>
+<text x="840.5" y="675.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14.5" fill="#1e293b" font-weight="700" text-anchor="start">보 예상·상세 경고</text>
+<text x="840.5" y="699.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#64748b" font-weight="700" text-anchor="start">앱 계산 (rcBeamCheck 등)</text>
+<text x="840.5" y="725.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e3a8a" font-weight="700" text-anchor="start">이유</text>
+<text x="906.2" y="725.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">저장 전 미리보기, Gen NX 검토에 없는 조항</text>
+<text x="840.5" y="746.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e3a8a" font-weight="700" text-anchor="start">앱이 계산</text>
+<text x="906.2" y="746.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">φMn·φVn(2단·압축철근), KDS·대만 SMF·GB 抗震等级</text>
+<text x="906.2" y="764.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">상세</text>
+<text x="840.5" y="785.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e3a8a" font-weight="700" text-anchor="start">이유(GB)</text>
+<text x="906.2" y="785.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">抗震等级가 API로 노출되지 않아 앱에서 선택</text>
+<text x="840.5" y="806.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e3a8a" font-weight="700" text-anchor="start">원칙</text>
+<text x="906.2" y="806.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">참고용 ⚠, OK/NG는 바꾸지 않음</text>
+<rect x="1219.8" y="645.0" width="380.2" height="208.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="1219.8" y="645.0" width="380.2" height="4.0" rx="2" fill="#0f766e"/>
+<rect x="1497.0" y="660.0" width="91.0" height="20.0" rx="10" fill="#0f766e"/>
+<text x="1542.5" y="674.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">제품 기능 사용</text>
+<text x="1233.8" y="675.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14.5" fill="#1e293b" font-weight="700" text-anchor="start">그 밖의 Gen 기능</text>
+<text x="1233.8" y="699.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#0f766e" font-weight="700" text-anchor="start">결과표·해석</text>
+<text x="1233.8" y="725.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e3a8a" font-weight="700" text-anchor="start">해석</text>
+<text x="1310.9" y="725.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">/doc/ANAL (배근 저장 후 사용자가 실행)</text>
+<text x="1233.8" y="746.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e3a8a" font-weight="700" text-anchor="start">층 강도</text>
+<text x="1310.9" y="746.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">/post/TABLE CAPACITY_IRREGULARITY (배근</text>
+<text x="1310.9" y="764.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">반영)</text>
+<text x="1233.8" y="785.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e3a8a" font-weight="700" text-anchor="start">사용 모멘트</text>
+<text x="1310.9" y="785.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">/post/TABLE BEAMFORCE, 설계 조합 &quot;(CBC)&quot;</text>
+<text x="1233.8" y="806.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e3a8a" font-weight="700" text-anchor="start">하중조합</text>
+<text x="1310.9" y="806.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">앱은 만들지 않음 → 없으면 Gen GUI에서 생성하도록</text>
+<text x="1310.9" y="824.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#1e293b" font-weight="400" text-anchor="start">안내</text>
+<rect x="40.0" y="886.0" width="1560.0" height="181.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="40.0" y="886.0" width="5.0" height="181.0" rx="2" fill="#ea7317"/>
+<text x="60.0" y="916.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#1e293b" font-weight="700" text-anchor="start">모든 쓰기에 공통인 안전장치</text>
+<text x="60.0" y="944.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#1e3a8a" font-weight="700" text-anchor="start">쓰는 곳</text>
+<text x="154.5" y="944.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#1e293b" font-weight="400" text-anchor="start">배근 PUT {RC}/REBB·REBC·REBR·REBW 한 건(단면 또는 벽 ID)과 /doc/ANAL뿐. 다른 /db 표는 쓰지 않는다.</text>
+<text x="60.0" y="967.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#1e3a8a" font-weight="700" text-anchor="start">쓰기 전</text>
+<text x="154.5" y="967.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#1e293b" font-weight="400" text-anchor="start">Gen NX가 거부할 값을 막는다: 주근 열 수 ≥ 2, 벽 피복 DW·DE, 1단 없는 2단 철근. 길이는 mm → 모델 단위.</text>
+<text x="60.0" y="990.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#1e3a8a" font-weight="700" text-anchor="start">응답</text>
+<text x="154.5" y="990.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#1e293b" font-weight="400" text-anchor="start">HTTP 200 {error}와 HTTP 400을 모두 실패로 처리한다(&quot;Wrong Field&quot; = 모델 철근 DB에 없는 이름). 2단 철근은 LAYER2를 항상 보내 0이면 지운다.</text>
+<text x="60.0" y="1013.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#1e3a8a" font-weight="700" text-anchor="start">쓰기 후</text>
+<text x="154.5" y="1013.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#1e293b" font-weight="400" text-anchor="start">그 단면의 지난 Gen NX 판정을 지워, 해석·재검토 전에는 &quot;예상&quot;으로만 보인다. 층 강도 표는 &quot;다시 읽기&quot; 표시.</text>
+<text x="60.0" y="1036.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#1e3a8a" font-weight="700" text-anchor="start">하지 않는 것</text>
+<text x="154.5" y="1036.0" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#1e293b" font-weight="400" text-anchor="start">모델 저장, DELETE, 하중조합 생성, 문서 열기·새로 만들기. *-ANAL은 짧은 제한 시간, 끊겨도 표를 다시 읽는다.</text>
+</svg>

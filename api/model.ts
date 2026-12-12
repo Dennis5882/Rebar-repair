@@ -1,11 +1,12 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { fetchMidas, resolveBase, setCorsPost } from "../server/midas.js";
+import { fetchMidas, getJson, resolveBase, setCorsPost } from "../server/midas.js";
 
 // Three model-level operations that each hit a single MIDAS endpoint, merged
 // into ONE serverless function and dispatched on `action` in the POST body:
 //   - "verify"  → /mapikey/verify  (connection check)
 //   - "unit"    → /db/UNIT         (active length unit)
 //   - "analyze" → /doc/ANAL        (perform FE analysis)
+//   - "codes"   → /db/DCON + /db/MATD + REB* bar names (what the model uses)
 // They live together purely to stay under the Hobby plan's 12-function cap
 // (see CLAUDE.md / vercel-esm-api-gotchas). Each branch keeps the exact
 // behavior of the standalone handler it replaced — this is a packaging
@@ -72,6 +73,31 @@ async function doUnit(res: VercelResponse, apiKey: string, base: string) {
   }
 }
 
+// codes: what the open model itself uses, so the design-code panel can follow
+// it — /db/DCON's design code, /db/MATD's rebar codes, and a sample of the bar
+// names already stored in REBB/REBC/REBR/REBW (the bar-name family is fixed
+// per model FILE; src/lib/modelMaterial.ts turns these into a material DB).
+const REB_PATHS = ["REBB", "REBC", "REBR", "REBW"].map((p) => `/DESIGN/RC/KDS-41-20-2022/${p}`);
+function collectNames(v: unknown, out: Set<string>, depth = 0) {
+  if (out.size >= 20 || depth > 8 || !v || typeof v !== "object") return;
+  for (const [k, x] of Object.entries(v as Record<string, unknown>)) {
+    if (k === "NAME" && typeof x === "string" && x.trim()) out.add(x.trim());
+    else collectNames(x, out, depth + 1);
+  }
+}
+async function doCodes(res: VercelResponse, apiKey: string, base: string) {
+  try {
+    const [dcon, matd, ...rebs] = await Promise.all([getJson(base, "/db/DCON", apiKey), getJson(base, "/db/MATD", apiKey), ...REB_PATHS.map((p) => getJson(base, p, apiKey))]);
+    const dc: any = Object.values(dcon?.DCON ?? {})[0];
+    const rebarCodes = [...new Set(Object.values<any>(matd?.MATD ?? {}).map((m) => String(m?.REBAR_CODENAME ?? "").trim()).filter(Boolean))];
+    const labels = new Set<string>();
+    for (const r of rebs) collectNames(r, labels);
+    return res.json({ ok: true, dgnCode: String(dc?.DGNCODE ?? ""), rebarCodes, labels: [...labels] });
+  } catch (e: any) {
+    return res.json({ ok: false, error: e.message });
+  }
+}
+
 // analyze: plain FE solve via /doc/ANAL ("Perform Analysis"). This is NOT a
 // design-code check — it is explicitly kept away from the BC-ANAL/CC-ANAL
 // "perform design check" family, which reproducibly hangs/crashes Gen NX
@@ -120,6 +146,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return doUnit(res, apiKey, base);
     case "analyze":
       return doAnalyze(res, apiKey, base);
+    case "codes":
+      return doCodes(res, apiKey, base);
     default:
       return res.status(400).json({ ok: false, code: "unknown_action", action });
   }

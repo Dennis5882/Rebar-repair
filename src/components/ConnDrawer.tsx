@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { useI18n } from "../i18n/useI18n";
 import { useEscapeClose } from "../lib/useEscapeClose";
 import { useConn } from "../context/ConnContext";
-import { getModelUnit, verifyConnection } from "../lib/api";
+import { getModelCodes, getModelUnit, verifyConnection } from "../lib/api";
+import { useDesignCode } from "../context/DesignCodeContext";
 import { connStatusClass, connStatusText, type ConnStatus } from "../lib/statusMsg";
 
 const PRODUCT_LABEL: Record<string, string> = { gen: "MIDAS GEN NX", civil: "MIDAS CIVIL NX" };
@@ -18,6 +19,7 @@ export function ConnDrawer() {
   const close = useCallback(() => setOpen(false), []);
   useEscapeClose(open, close);
   const { mapiKey, product, baseUrl, setMapiKey, setProduct, setBaseUrl, payload, setLengthUnit, openNonce } = useConn();
+  const { applyModelCodes } = useDesignCode();
   const [connStatus, setConnStatus] = useState<ConnStatus | null>(null);
   const [connected, setConnected] = useState(false);
 
@@ -44,6 +46,15 @@ export function ConnDrawer() {
           .catch(() => {
             /* leave lengthUnit at "" — the beam board falls back to the unit
                returned by /api/beam-sections, so a failed fetch here is not fatal */
+          });
+        // Follow the model's own design code and bar-name family, so the bar
+        // dropdowns offer names this model accepts (others fail as "Wrong Field").
+        getModelCodes(payload)
+          .then((c) => {
+            if (c.ok) applyModelCodes({ dgnCode: c.dgnCode, rebarCodes: c.rebarCodes, labels: c.labels });
+          })
+          .catch(() => {
+            /* keep the hand-picked code and material DB */
           });
       } else if (res.code === "disconnected") {
         setConnStatus({ kind: "connDisconnected" });
