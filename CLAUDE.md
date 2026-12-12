@@ -262,9 +262,18 @@ route files under `api/`).
   - **BC-TABLE takes many `ELEMS` per call**: 98 elements in 5.7 s, with rows identical to single reads.
     Per-element calls cost about 0.7 s each and ran past the 55 s budget. The batch now reads 50 per call and
     falls back to per-element calls.
-  - **CC-TABLE dropped from 56 to 14 rows** (1F columns only) after a few `/doc/ANAL` runs, even with no time
-    limit. `ELEMS` for a missing element answers `[]`. Cause unknown ⇒ dev team check needed. Member-table reads
-    now allow 20 s.
+  - **CC-TABLE dropped from 56 to 14 rows** (1F columns only) on `tw_rebb_ST` after a few `/doc/ANAL` runs,
+    even with no time limit. `ELEMS` for a missing element answers `[]`. Cause unknown ⇒ dev team check needed.
+    It did NOT happen on the dummy (12/12 column rows every time). Member-table reads now allow 20 s.
+  - **Dummy pass, KDS → TWN-USD112 → GB/T50010-10** (`live-tests.local/build27.mjs` + `scen27.mjs`,
+    `C:\temp\qr27_dummy.mgbx`, GB `d` labels, 2026-12-12). Every step passed on all three codes:
+    - no combos ⇒ `needLoadComb`; first save of bare REBC/REBR/REBW; all four rechecks (whole and per section);
+      SERVICE BEAMFORCE; CAPACITY_IRREGULARITY; all four `*-REPORT` exports.
+    - A weakened brace/wall changed the table (brace Rat 0.07 → 0.81–0.89), and the restore read back identical
+      and gave the original ratios again.
+    - **Gen NX's own check uses `LAYER2`**: 3 more bottom bars halved the beam's M-station Rat-P on every code.
+    - A wrong bar label now answers **HTTP 400** "Wrong Field" (2026: HTTP 200). `/ope/LCOM-CONC` still
+      generates the KDS combos.
   - `CAPACITY_IRREGULARITY`, the `*-REPORT` exports and the bar-label/unit reads are unchanged.
 - **Themes**: dark/light/teal via `<html data-theme>` (`src/lib/theme.ts`, key `rebar_theme`, inline script
   in `index.html`); tokens in `style.css`, `--on-accent` for text on the accent.
