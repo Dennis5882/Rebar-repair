@@ -290,6 +290,22 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
 .guide-steps { margin: 0 0 14px; padding-left: 18px; font-size: 12.5px; color: var(--ink-2); }
 .guide-steps li { margin-bottom: 7px; }
 .guide-steps li:last-child { margin-bottom: 0; }
+ul.guide-steps { list-style: disc; }
+
+/* Guide: "what differs by design code" — code tabs + label/value rows. */
+.guide-code-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+.guide-code-tabs .tab-btn { font-size: 12px; padding: 5px 10px; }
+.guide-code-mine { font-size: 9px; vertical-align: 1px; }
+.guide-code-rows { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 0 0 8px;
+  font-size: 12.5px; color: var(--ink-2); }
+.guide-code-rows dt { font-weight: 600; color: var(--ink); }
+.guide-code-rows dd { margin: 0; }
+
+/* Guide: troubleshooting — one collapsible item per symptom. */
+.guide-faq { margin-bottom: 14px; }
+.guide-faq details { border-bottom: 1px solid var(--grid); }
+.guide-faq summary { cursor: pointer; padding: 7px 0; font-size: 12.5px; color: var(--ink); }
+.guide-faq details p { margin: 0 0 9px; padding-left: 14px; font-size: 12.5px; color: var(--ink-2); }
 
 .release-entry { margin-bottom: 16px; }
 .release-date { font-weight: 600; font-size: 12.5px; color: var(--ink); margin-bottom: 4px; }
