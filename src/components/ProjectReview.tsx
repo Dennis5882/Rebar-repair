@@ -53,6 +53,7 @@ export function ProjectReview() {
       <Geometry3DSection />
 
       <div className="board-toolbar panel">
+        <div className="subhead">{t("project.summaryTitle")}</div>
         <div className="board-toolbar-row">
           <button className="btn primary" type="button" onClick={handleLoad} disabled={loading}>
             {t("project.loadBtn")}

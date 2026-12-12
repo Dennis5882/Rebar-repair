@@ -72,30 +72,34 @@ export function StoryStrengthSection() {
     );
   };
 
+  // Same card shape as the 3D view and model summary above it (title, button,
+  // explanation); the table appears in its own card once read.
   return (
-    <div className="board-wrap">
-      <div className="board-head">
-        <h2>{t("story.title")}</h2>
-        <span className="board-hint">{t(isGb ? "story.hintGb" : "story.hint")}</span>
+    <>
+      <div className="board-toolbar panel">
+        <div className="subhead">{t("story.title")}</div>
+        <div className="board-toolbar-row">
+          <button className="btn primary" type="button" onClick={load} disabled={busy}>
+            {busy ? t("story.loading") : t("story.loadBtn")}
+          </button>
+          {isGb && (
+            <label className="board-sort">
+              <span>{t("story.classLabel")}</span>
+              <select value={cls} onChange={(e) => setCls(e.target.value as StrengthClass)}>
+                <option value="A">{t("story.classA")}</option>
+                <option value="B">{t("story.classB")}</option>
+              </select>
+            </label>
+          )}
+        </div>
+        <div className="hint" style={{ marginTop: 8, marginBottom: 0 }}>
+          {t(isGb ? "story.hintGb" : "story.hint")} {t(isGb ? "story.noteGb" : "story.note")}
+        </div>
+        {msg && <div className="hint" style={{ marginTop: 6, marginBottom: 0 }}>{msg}</div>}
+        {stale && rows && rows.length > 0 && <div className="hint warn" style={{ marginTop: 6, marginBottom: 0 }}>{t("story.stale")}</div>}
       </div>
-      <div className="board-filter">
-        <button className="btn primary" type="button" onClick={load} disabled={busy}>
-          {busy ? t("story.loading") : t("story.loadBtn")}
-        </button>
-        {isGb && (
-          <label className="board-sort">
-            <span>{t("story.classLabel")}</span>
-            <select value={cls} onChange={(e) => setCls(e.target.value as StrengthClass)}>
-              <option value="A">{t("story.classA")}</option>
-              <option value="B">{t("story.classB")}</option>
-            </select>
-          </label>
-        )}
-      </div>
-      {msg && <div className="hint" style={{ margin: "6px 0" }}>{msg}</div>}
-      {stale && rows && rows.length > 0 && <div className="hint warn" style={{ margin: "6px 0" }}>{t("story.stale")}</div>}
       {rows && rows.length > 0 && (
-        <div className="table-scroll">
+        <div className="board-wrap table-scroll">
           <table className="board-table" style={stale ? { opacity: 0.55 } : undefined}>
             <thead>
               <tr>
@@ -122,7 +126,6 @@ export function StoryStrengthSection() {
           </table>
         </div>
       )}
-      <div className="hint" style={{ marginTop: 6 }}>{t(isGb ? "story.noteGb" : "story.note")}</div>
-    </div>
+    </>
   );
 }

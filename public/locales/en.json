@@ -510,7 +510,8 @@
 
   "project.title": "Project Review",
   "project.hint": "Reads basic info from the currently open Gen NX model: element counts, sections, materials, load combinations, and boundary conditions.",
-  "story.title": "Storey shear strength ratio (楼层受剪承载力比)",
+  "project.summaryTitle": "Model Summary",
+  "story.title": "Storey shear strength ratio",
   "story.hint": "Each storey's shear strength against the storey above (Gen NX values).",
   "story.hintGb": "Each storey's shear strength against the storey above. Class A: 80 % advised, 65 % floor; class B: 75 % floor (JGJ 3 3.5.3, GB 50011 3.4.3).",
   "story.loadBtn": "Read storey strength",
@@ -636,6 +637,7 @@
   "guide.release.v1_12_0.item1": "The beam editor now edits a 2nd bar layer (size and count) on the top and bottom faces. The estimate, the KDS/Taiwan/GB detailing warnings, GB crack width and 平法 notation include it (the clear gap between layers is taken as the code minimum).",
   "guide.release.v1_12_0.item2": "A 2nd layer without a 1st layer is blocked before saving, with a note (sent as is, that face's bars would not be saved).",
   "guide.release.v1_12_0.item3": "Gen NX 2027: beam results are read many elements per call, so a full recheck is much faster (98 sections: 55 s → 7 s); Taiwan/GB rechecks no longer stop at the KDS-only refusal; column/wall/brace result reads get a longer time limit.",
+  "guide.release.v1_12_0.item4": "The Project Review cards (3D view, model summary, storey shear strength ratio) now share one layout (title, button, note), and the English/Korean title no longer carries the Chinese code term.",
   "guide.release.v1_11_2.item1": "Release notes now show the release time (KST) as well as the date.",
   "guide.release.v1_11_1.item1": "Shared links now preview in the matching language (/ko/, /en/, /zh-CN/, /zh-TW/ paths); opening such a link starts the app in that language.",
   "guide.release.v1_11_0.item1": "Taiwan (TWN-USD112) beams now get detailing warnings — minimum flexural steel, minimum shear steel and maximum stirrup spacing (112 edition 9.6.1.2, 9.6.3.4, Table 9.7.6.2.2).",
