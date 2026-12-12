@@ -9,8 +9,12 @@ import { SECTORS } from "../types/rebar";
 export interface SectorFormValues {
   topName: string;
   topNum: string;
+  top2Name: string; // 2nd (inner) layer
+  top2Num: string;
   botName: string;
   botNum: string;
+  bot2Name: string;
+  bot2Num: string;
   shearName: string;
   shearLeg: string;
   shearDist: string;
@@ -21,8 +25,12 @@ export interface SectorFormValues {
 const EMPTY_SECTOR: SectorFormValues = {
   topName: "",
   topNum: "",
+  top2Name: "",
+  top2Num: "",
   botName: "",
   botNum: "",
+  bot2Name: "",
+  bot2Num: "",
   shearName: "",
   shearLeg: "",
   shearDist: "",
@@ -48,8 +56,12 @@ export function sectorsEqual(a: SectorFormValues, b: SectorFormValues): boolean 
   return (
     a.topName === b.topName &&
     a.topNum === b.topNum &&
+    a.top2Name === b.top2Name &&
+    a.top2Num === b.top2Num &&
     a.botName === b.botName &&
     a.botNum === b.botNum &&
+    a.bot2Name === b.bot2Name &&
+    a.bot2Num === b.bot2Num &&
     a.shearName === b.shearName &&
     a.shearLeg === b.shearLeg &&
     a.shearDist === b.shearDist &&
@@ -70,10 +82,10 @@ export function num(s: string): number | undefined {
 export function toStr(v: unknown): string {
   return v === undefined || v === null ? "" : String(v);
 }
-function firstLayer(obj?: Record<string, RebarLayer>): RebarLayer {
-  if (!obj) return {};
-  const keys = Object.keys(obj);
-  return keys.length ? obj[keys[0]] : {};
+// A 2nd layer of 0 bars is the same as no 2nd layer (see mainBar below).
+function secondLayer(obj?: Record<string, RebarLayer>): RebarLayer {
+  const l = obj?.LAYER2;
+  return l && Number(l.NUM) > 0 ? l : {};
 }
 
 // A count of exactly 0 is a valid, meaningful value (e.g. "no top bars at
@@ -83,12 +95,34 @@ function isRealCount(n: number | undefined): n is number {
   return n !== undefined && !Number.isNaN(n);
 }
 
+// LAYER2 is always sent: a PUT without it keeps the 2nd layer already in the
+// model, and only NUM 0 removes it (live-verified 2026-12-12, Gen NX 2027).
+function mainBar(name1: string, num1: string, name2: string, num2: string): Record<string, RebarLayer> | undefined {
+  const n1 = num(num1);
+  if (!name1 || !isRealCount(n1)) return undefined;
+  const n2 = num(num2);
+  return { LAYER1: { NAME: name1, NUM: n1 }, LAYER2: { NAME: name2 || name1, NUM: isRealCount(n2) ? n2 : 0 } };
+}
+
+// Pre-save check: a 2nd layer without a 1st one can't be sent (mainBar drops the
+// whole face), so the save would silently lose bars the estimate still counts.
+export type BeamFormIssue = "layer1Missing";
+export function beamFormIssue(sectors: Record<SectorKey, SectorFormValues>): BeamFormIssue | null {
+  const orphan = (name1: string, num1: string, num2: string) => Number(num2) > 0 && !(name1 && Number(num1) > 0);
+  return SECTORS.some((k) => {
+    const s = sectors[k];
+    return orphan(s.topName, s.topNum, s.top2Num) || orphan(s.botName, s.botNum, s.bot2Num);
+  })
+    ? "layer1Missing"
+    : null;
+}
+
 export function buildBeamSector(vals: SectorFormValues): BeamSector {
   const sector: BeamSector = {};
-  const topNum = num(vals.topNum);
-  if (vals.topName && isRealCount(topNum)) sector.MAIN_BAR_TOP = { LAYER1: { NAME: vals.topName, NUM: topNum } };
-  const botNum = num(vals.botNum);
-  if (vals.botName && isRealCount(botNum)) sector.MAIN_BAR_BOT = { LAYER1: { NAME: vals.botName, NUM: botNum } };
+  const top = mainBar(vals.topName, vals.topNum, vals.top2Name, vals.top2Num);
+  if (top) sector.MAIN_BAR_TOP = top;
+  const bot = mainBar(vals.botName, vals.botNum, vals.bot2Name, vals.bot2Num);
+  if (bot) sector.MAIN_BAR_BOT = bot;
   if (vals.shearName) sector.SHEAR_BAR = { NAME: vals.shearName, LEG: num(vals.shearLeg), DIST: num(vals.shearDist) };
   if (vals.skinName) {
     sector.SKIN_BAR_NAME = vals.skinName;
@@ -116,14 +150,20 @@ export function fillFromPayload(payload: BeamPayload): { sectors: Record<SectorK
   const sectors = emptySectors();
   for (const key of SECTORS) {
     const sector: BeamSector = it[`BAR_SECTOR_${key}`] || {};
-    const top = firstLayer(sector.MAIN_BAR_TOP);
-    const bot = firstLayer(sector.MAIN_BAR_BOT);
+    const top = sector.MAIN_BAR_TOP?.LAYER1 ?? {};
+    const top2 = secondLayer(sector.MAIN_BAR_TOP);
+    const bot = sector.MAIN_BAR_BOT?.LAYER1 ?? {};
+    const bot2 = secondLayer(sector.MAIN_BAR_BOT);
     const shear = sector.SHEAR_BAR || {};
     sectors[key] = {
       topName: toStr(top.NAME),
       topNum: toStr(top.NUM),
+      top2Name: toStr(top2.NAME),
+      top2Num: toStr(top2.NUM),
       botName: toStr(bot.NAME),
       botNum: toStr(bot.NUM),
+      bot2Name: toStr(bot2.NAME),
+      bot2Num: toStr(bot2.NUM),
       shearName: toStr(shear.NAME),
       shearLeg: toStr(shear.LEG),
       shearDist: toStr(shear.DIST),

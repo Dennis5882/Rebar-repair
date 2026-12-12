@@ -7,6 +7,7 @@ import { getAllBeamDesignResults, listBeamSections, runAnalysis, runBeamCheck, r
 import { formulaFamily } from "../lib/rcBeamCheck";
 import { lenToMm as coverToMm, lenToModel as coverToModel, mmPerUnit } from "../lib/units";
 import {
+  beamFormIssue,
   buildBeamPayload,
   detectInputMode,
   fillFromPayload,
@@ -14,6 +15,7 @@ import {
   type BeamInputMode,
   type SectorFormValues,
 } from "../lib/beamRebarForm";
+import { hasSecondLayer } from "../lib/beamSteel";
 import { genVerdictFromDemand, judgeSection, type DemandBySector, type GenVerdict, type MatProps } from "../lib/beamBoard";
 import { kdsBeamDetailing } from "../lib/kdsDetailing";
 import { gbBeamDetailing } from "../lib/gbDetailing";
@@ -399,6 +401,8 @@ export function BeamBoard() {
     const r = rows[sid];
     const grp = sections[sid];
     if (!r || !grp) return;
+    const issue = beamFormIssue(r.sectors);
+    if (issue) return setActionMsg({ ok: false, kind: "saveInvalid", issue });
     // Row cover AND shear spacing are mm; REBB expects the model's native
     // length unit, so convert both back on the way out.
     const payload = buildBeamPayload(shearDistToModel(r.sectors, unit), coverToModel(r.dt, unit), coverToModel(r.db, unit));
@@ -794,8 +798,8 @@ export function BeamBoard() {
                     </td>
                     <td><span className="elem-badge" title={compressKeyRanges(grp.elementKeys)}>{t("board.memberCount", { count: grp.elementKeys.length })}</span></td>
                     <td><span className="mode-chip">{t(MODE_LABEL[r.mode])}</span></td>
-                    <td className="mono">{rep.topNum && rep.topName ? <><b>{rep.topNum}</b>×<span className="bar-main">{rep.topName}</span></> : "—"}</td>
-                    <td className="mono">{rep.botNum && rep.botName ? <><b>{rep.botNum}</b>×<span className="bar-main">{rep.botName}</span></> : "—"}</td>
+                    <td className="mono">{rep.topNum && rep.topName ? <><b>{rep.topNum}{Number(rep.top2Num) > 0 && `+${rep.top2Num}`}</b>×<span className="bar-main">{rep.topName}{Number(rep.top2Num) > 0 && rep.top2Name && rep.top2Name !== rep.topName && `/${rep.top2Name}`}</span></> : "—"}</td>
+                    <td className="mono">{rep.botNum && rep.botName ? <><b>{rep.botNum}{Number(rep.bot2Num) > 0 && `+${rep.bot2Num}`}</b>×<span className="bar-main">{rep.botName}{Number(rep.bot2Num) > 0 && rep.bot2Name && rep.bot2Name !== rep.botName && `/${rep.bot2Name}`}</span></> : "—"}</td>
                     <td className="mono">{rep.shearName ? <><span className="bar-stir">{rep.shearName}</span>@{rep.shearDist || "?"}</> : "—"}</td>
                     <td className="mono">{r.dt || "?"}/{r.db || "?"}</td>
                     {showPingfa && <td className="mono cell-pingfa">{pingfa[sid] ? beamPingfaLine(pingfa[sid]!) || "—" : "—"}</td>}
@@ -873,12 +877,32 @@ export function BeamBoard() {
                 </div>
                 <div className="row2">
                   <div className="field">
+                    <label>{t("js.top2Spec")}</label>
+                    <BarSelect id={`bd-${key}-top2`} placeholder={selected.sectors[key].topName || "D22"} value={selected.sectors[key].top2Name} onChange={(v) => updateSector(selectedSid, key, "top2Name", v)} />
+                  </div>
+                  <div className="field">
+                    <label>{t("js.top2Count")}</label>
+                    <input type="number" min={0} value={selected.sectors[key].top2Num} onChange={(e) => updateSector(selectedSid, key, "top2Num", e.target.value)} />
+                  </div>
+                </div>
+                <div className="row2">
+                  <div className="field">
                     <label>{t("js.botSpec")}</label>
                     <BarSelect id={`bd-${key}-bot`} placeholder="D22" value={selected.sectors[key].botName} onChange={(v) => updateSector(selectedSid, key, "botName", v)} />
                   </div>
                   <div className="field">
                     <label>{t("js.botCount")}</label>
                     <input type="number" value={selected.sectors[key].botNum} onChange={(e) => updateSector(selectedSid, key, "botNum", e.target.value)} />
+                  </div>
+                </div>
+                <div className="row2">
+                  <div className="field">
+                    <label>{t("js.bot2Spec")}</label>
+                    <BarSelect id={`bd-${key}-bot2`} placeholder={selected.sectors[key].botName || "D22"} value={selected.sectors[key].bot2Name} onChange={(v) => updateSector(selectedSid, key, "bot2Name", v)} />
+                  </div>
+                  <div className="field">
+                    <label>{t("js.bot2Count")}</label>
+                    <input type="number" min={0} value={selected.sectors[key].bot2Num} onChange={(e) => updateSector(selectedSid, key, "bot2Num", e.target.value)} />
                   </div>
                 </div>
                 <div className="row3">
@@ -911,6 +935,10 @@ export function BeamBoard() {
               <div className="field"><label>{t("common.heightH")}</label>
                 <input type="number" value={selected.h} onChange={(e) => patchRow(selectedSid, { h: e.target.value })} /></div>
             </div>
+
+            {SECTORS.some((k) => hasSecondLayer(selected.sectors[k])) && (
+              <div className="hint">{t("board.layerClearNote", { clear: family === "GB" ? "max(25 mm, d)" : "25 mm" })}</div>
+            )}
 
             {/* --- action bar: save · run analysis · re-check this section.
                    The 3-step workflow: a rebar save invalidates Gen NX's solve,

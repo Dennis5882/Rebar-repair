@@ -28,6 +28,8 @@ export function gbFtk(fcuk: number): number | null {
 }
 
 export interface CrackInput {
+  As?: number; // total tension steel, mm² (two layers); default n·πd²/4
+  as?: number; // tension face → centroid of all the bars, mm; default cover
   mq: number; // kN·m, magnitude on the face in tension
   b: number;
   h: number; // mm
@@ -45,8 +47,8 @@ export interface CrackResult {
 
 export function gbCrackWidth(x: CrackInput): CrackResult | null {
   const ftk = gbFtk(x.fcuk);
-  const As = x.n * (Math.PI / 4) * x.d * x.d;
-  const h0 = x.h - x.cover;
+  const As = x.As ?? x.n * (Math.PI / 4) * x.d * x.d;
+  const h0 = x.h - (x.as ?? x.cover);
   if (!ftk || !(As > 0 && h0 > 0 && x.b > 0)) return null;
   const Es = x.Es ?? 2.0e5;
   const sigmaS = (Math.abs(x.mq) * 1e6) / (0.87 * h0 * As);

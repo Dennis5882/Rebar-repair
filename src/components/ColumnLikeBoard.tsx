@@ -23,6 +23,7 @@ import type { ModelGeometry } from "../types/geometry";
 import { SeisCell, SeisDetail } from "./SeisDetail";
 import { TwColSeisBlock, type TwScwbCell } from "./TwColSeisBlock";
 import { computeScwb, type ScwbBeam, type ScwbColumn } from "../lib/twScwb";
+import { faceSteel } from "../lib/beamSteel";
 import { fillFromPayload } from "../lib/beamRebarForm";
 import { twColumnSeismic, type TwColResult } from "../lib/twColumnSeismic";
 import { PingfaBlock } from "./PingfaBlock";
@@ -298,17 +299,13 @@ export function ColumnLikeBoard({ type, isColumn, ns, mainPlaceholder, hoopPlace
     if (!showTwSeis || !geo || !beamSecs) return null;
     const toMm = (s: string) => Number(lenToMm(s, beamSecs.unit)) || 0;
     const dia = (label: string) => (label ? toModelDiameter(materialDB, label, "mm") : null);
-    const num = (v: string) => (Number.isFinite(Number(v)) ? Number(v) : 0);
     const beamBy: Record<string, ScwbBeam> = {};
     for (const [sid, grp] of Object.entries(beamSecs.sections)) {
       if (grp.dimB == null || grp.dimH == null) continue;
       const f = fillFromPayload(grp.payload);
-      const area = (name: string, cnt: string) => {
-        const d = dia(name);
-        return d ? Math.PI / 4 * d * d * num(cnt) : 0;
-      };
-      const end = (k: "I" | "J") => ({ topAs: area(f.sectors[k].topName, f.sectors[k].topNum), botAs: area(f.sectors[k].botName, f.sectors[k].botNum) });
-      const dias = (["I", "M", "J"] as const).flatMap((k) => [dia(f.sectors[k].topName) ?? 0, dia(f.sectors[k].botName) ?? 0]);
+      const steel = (k: "I" | "M" | "J", face: "top" | "bot") => faceSteel(f.sectors[k], face, dia, 0);
+      const end = (k: "I" | "J") => ({ topAs: steel(k, "top").as, botAs: steel(k, "bot").as });
+      const dias = (["I", "M", "J"] as const).flatMap((k) => [...steel(k, "top").dias, ...steel(k, "bot").dias]);
       beamBy[sid] = { b: grp.dimB, h: grp.dimH, dt: toMm(f.dt), db: toMm(f.db), I: end("I"), J: end("J"), maxBarDia: Math.max(0, ...dias) };
     }
     return beamBy;

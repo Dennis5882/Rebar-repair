@@ -10,7 +10,7 @@ const MAT = { fck: 30, fy: 400, fyt: 400 }; // C30 (ft 1.43), HRB400 (fy 360)
 const dia = (l: string) => toModelDiameter(DB, l, "mm");
 const sec = (p: Partial<SectorFormValues> = {}): SectorFormValues => ({
   topName: "d20", topNum: "3", botName: "d20", botNum: "3",
-  shearName: "d8", shearLeg: "2", shearDist: "200", skinName: "", skinNum: "", ...p,
+  shearName: "d8", shearLeg: "2", shearDist: "200", skinName: "", skinNum: "", top2Name: "", top2Num: "", bot2Name: "", bot2Num: "", ...p,
 });
 const all = (p: Partial<SectorFormValues> = {}) => ({ I: sec(p), M: sec(p), J: sec(p) });
 const issues = (...a: Parameters<typeof gbBeamDetailing>) => gbBeamDetailing(...a).issues;

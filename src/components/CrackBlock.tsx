@@ -3,6 +3,7 @@ import { useI18n } from "../i18n/useI18n";
 import { readServiceMoments, type ConnInfo } from "../lib/api";
 import { gbCrackWidth, type Station } from "../lib/gbCrack";
 import { toModelDiameter } from "../data/rcCodePresets";
+import { faceSteel } from "../lib/beamSteel";
 import type { SectorFormValues } from "../lib/beamRebarForm";
 import type { SectorKey } from "../types/rebar";
 
@@ -84,9 +85,8 @@ export function CrackBlock({ conn, elemKeys, sectors, b, h, dt, db, fcuk, materi
       if (my == null || Math.abs(my) < 1e-6) return [];
       const top = my < 0; // hogging ⇒ top bars in tension
       const s = sectors[st];
-      const d = dia(top ? s.topName : s.botName);
-      const n = Number(top ? s.topNum : s.botNum);
-      const res = d && n > 0 ? gbCrackWidth({ mq: my, b, h, cover: top ? dt : db, n, d, fcuk }) : null;
+      const st2 = faceSteel(s, top ? "top" : "bot", dia, top ? dt : db, true);
+      const res = st2.as > 0 ? gbCrackWidth({ mq: my, b, h, cover: top ? dt : db, n: st2.n, d: st2.dEq, fcuk, As: st2.as, as: st2.dc }) : null;
       return [{ st, top, my, res }];
     });
   }, [moments, sectors, b, h, dt, db, fcuk, materialDB]);

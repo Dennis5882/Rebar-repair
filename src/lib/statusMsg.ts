@@ -62,7 +62,7 @@ export type StatusMsg =
   | { ok: false; kind: "needLoadComb" }
   // Save blocked before reaching Gen NX: a value Gen NX would reject with an
   // opaque "Unknown Error"/"Wrong Field" (column ROW < 2, wall without cover).
-  | { ok: false; kind: "saveInvalid"; issue: "rowMin" | "wallCover" };
+  | { ok: false; kind: "saveInvalid"; issue: "rowMin" | "wallCover" | "layer1Missing" };
 
 const LIST_KINDS = new Set(["listLoaded", "sectionsLoaded", "listFail", "listError"]);
 
@@ -152,6 +152,7 @@ export function statusText(t: TFn, s: StatusMsg): string {
     case "needLoadComb":
       return t("board.needLoadComb");
     case "saveInvalid":
+      if (s.issue === "layer1Missing") return t("board.invalid.layer1Missing");
       return s.issue === "rowMin" ? t("board.invalid.rowMin") : t("board.invalid.wallCover");
   }
 }

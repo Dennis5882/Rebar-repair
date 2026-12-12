@@ -2,6 +2,7 @@ import type { SectorKey } from "../types/rebar";
 import { SECTORS } from "../types/rebar";
 import { barArea_mm2, flexuralCapacity, shearCapacity } from "./rcBeamCheck";
 import { toModelDiameter } from "../data/rcCodePresets";
+import { faceSteel } from "./beamSteel";
 import type { SectorFormValues } from "./beamRebarForm";
 import type { DemandBySector, MatProps } from "./beamBoard";
 import { TENSION_FACE, foldBySector } from "./detailIssues";
@@ -53,9 +54,7 @@ export function kdsBeamDetailing(
   const { fck, fy, fyt } = mat;
   if (!(fck > 0 && fy > 0 && b_mm > 0 && h_mm > 0)) return [];
   const sqrtFck = Math.sqrt(fck);
-  const dNeg = h_mm - dt_mm;
-  const dPos = h_mm - db_mm;
-  const d = Math.max(dNeg, dPos) || h_mm;
+  const dia = (label: string) => toModelDiameter(materialDB, label, "mm");
   // Mcr of the gross rectangle: fr·(b·h³/12)/(h/2) = fr·b·h²/6.
   const mcr_kNm = (0.63 * sqrtFck * b_mm * h_mm * h_mm) / 6 / 1e6;
 
@@ -63,6 +62,11 @@ export function kdsBeamDetailing(
 
   for (const key of SECTORS) {
     const s = sectors[key];
+    const top = faceSteel(s, "top", dia, dt_mm);
+    const bot = faceSteel(s, "bot", dia, db_mm);
+    const dNeg = h_mm - top.dc;
+    const dPos = h_mm - bot.dc;
+    const d = Math.max(dNeg, dPos) || h_mm;
     const dem = demand[key];
 
     // --- stirrups: spacing + minimum area ---
@@ -84,14 +88,13 @@ export function kdsBeamDetailing(
     }
 
     // --- flexural minimum: φMn ≥ 1.2·Mcr on the tension face (TENSION_FACE) ---
-    const faces: { kind: "mcrTop" | "mcrBot"; name: string; cnt: string; dd: number; mu?: number }[] = [
-      { kind: "mcrTop", name: s.topName, cnt: s.topNum, dd: dNeg, mu: dem?.muNeg },
-      { kind: "mcrBot", name: s.botName, cnt: s.botNum, dd: dPos, mu: dem?.muPos },
+    const faces: { kind: "mcrTop" | "mcrBot"; as: number; dd: number; mu?: number }[] = [
+      { kind: "mcrTop", as: top.as, dd: dNeg, mu: dem?.muNeg },
+      { kind: "mcrBot", as: bot.as, dd: dPos, mu: dem?.muPos },
     ];
     for (const f of faces) {
       if (!TENSION_FACE[key][f.kind === "mcrTop" ? "top" : "bot"]) continue;
-      const dia = toModelDiameter(materialDB, f.name, "mm");
-      const as = dia && f.cnt ? barArea_mm2(dia) * num(f.cnt) : 0;
+      const as = f.as;
       if (!(as > 0 && f.dd > 0)) continue;
       const cap = flexuralCapacity("KDS", fck, fy, b_mm, f.dd, as);
       if (!cap) continue;

@@ -1,6 +1,7 @@
 import type { SectorKey } from "../types/rebar";
 import { SECTORS } from "../types/rebar";
 import { TENSION_FACE } from "./detailIssues";
+import { faceSteel } from "./beamSteel";
 import { barArea_mm2, flexuralCapacity, shearCapacity, type RcFormulaFamily } from "./rcBeamCheck";
 import { toModelDiameter } from "../data/rcCodePresets";
 import type { SectorFormValues } from "./beamRebarForm";
@@ -93,20 +94,18 @@ export function sectorCapacity(
   s: SectorFormValues,
   station?: SectorKey
 ): SectorCap {
-  const dNeg = h_mm - dt_mm; // top bars resist negative (hogging) moment
-  const dPos = h_mm - db_mm; // bottom bars resist positive (sagging) moment
-
-  const topDia = toModelDiameter(materialDB, s.topName, "mm");
-  const asTop = topDia && s.topNum ? barArea_mm2(topDia) * num(s.topNum) : 0;
-  const botDia0 = toModelDiameter(materialDB, s.botName, "mm");
-  const asBot0 = botDia0 && s.botNum ? barArea_mm2(botDia0) * num(s.botNum) : 0;
+  const dia = (label: string) => toModelDiameter(materialDB, label, "mm");
+  const top = faceSteel(s, "top", dia, dt_mm, family === "GB");
+  const bot = faceSteel(s, "bot", dia, db_mm, family === "GB");
+  const asTop = top.as;
+  const asBot = bot.as;
+  const dNeg = h_mm - top.dc; // top bars resist negative (hogging) moment
+  const dPos = h_mm - bot.dc; // bottom bars resist positive (sagging) moment
   // The opposite face acts as compression steel (KDS/TWN strain-compatibility).
-  const compNeg = asBot0 > 0 && db_mm > 0 ? { As: asBot0, d: db_mm } : undefined;
-  const compPos = asTop > 0 && dt_mm > 0 ? { As: asTop, d: dt_mm } : undefined;
+  const compNeg = asBot > 0 && db_mm > 0 ? { As: asBot, d: bot.dc } : undefined;
+  const compPos = asTop > 0 && dt_mm > 0 ? { As: asTop, d: top.dc } : undefined;
   const neg = asTop > 0 ? flexuralCapacity(family, mat.fck, mat.fy, b_mm, dNeg, asTop, compNeg) : null;
 
-  const botDia = toModelDiameter(materialDB, s.botName, "mm");
-  const asBot = botDia && s.botNum ? barArea_mm2(botDia) * num(s.botNum) : 0;
   const pos = asBot > 0 ? flexuralCapacity(family, mat.fck, mat.fy, b_mm, dPos, asBot, compPos) : null;
 
   const shearDia = toModelDiameter(materialDB, s.shearName, "mm");

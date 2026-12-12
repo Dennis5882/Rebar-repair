@@ -20,7 +20,7 @@ export interface ShearBar {
 }
 
 export interface BeamSector {
-  // Keyed by layer: LAYER1, LAYER2, ... This UI only edits one layer.
+  // Keyed by layer: LAYER1 (outer) and LAYER2 (inner).
   MAIN_BAR_TOP?: Record<string, RebarLayer>;
   MAIN_BAR_BOT?: Record<string, RebarLayer>;
   SHEAR_BAR?: ShearBar;

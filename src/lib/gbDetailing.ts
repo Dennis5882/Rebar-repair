@@ -2,6 +2,7 @@ import type { SectorKey } from "../types/rebar";
 import { SECTORS } from "../types/rebar";
 import { barArea_mm2, gbConcrete, gbRebar } from "./rcBeamCheck";
 import { toModelDiameter } from "../data/rcCodePresets";
+import { faceSteel } from "./beamSteel";
 import type { SectorFormValues } from "./beamRebarForm";
 import type { DemandBySector, MatProps } from "./beamBoard";
 import { TENSION_FACE, foldBySector } from "./detailIssues";
@@ -88,31 +89,27 @@ export function gbBeamDetailing(
   const main = gbRebar(mat.fy);
   const stir = gbRebar(mat.fyt);
   const complete = !!(conc && main && stir);
-  const h0 = h_mm - Math.max(dt_mm, db_mm);
-  const vc07_kN = conc ? (0.7 * conc.ft * b_mm * h0) / 1000 : null;
   const rhoMin = conc && main ? Math.max(0.2, (45 * conc.ft) / main.fy) : null; // %
   const dia = (label: string) => (label ? toModelDiameter(materialDB, label, "mm") : null);
-  const area = (name: string, cnt: string) => {
-    const d = dia(name);
-    const n = num(cnt);
-    return d && n > 0 ? barArea_mm2(d) * n : 0;
-  };
 
   const found: { sector: SectorKey; issue: Omit<GbDetailIssue, "sectors"> }[] = [];
   for (const key of SECTORS) {
     const s = sectors[key];
+    const top = faceSteel(s, "top", dia, dt_mm, true);
+    const bot = faceSteel(s, "bot", dia, db_mm, true);
+    const h0 = h_mm - Math.max(top.dc, bot.dc);
+    const vc07_kN = conc ? (0.7 * conc.ft * b_mm * h0) / 1000 : null;
     const vu = demand[key]?.vu;
     const high = vu != null && vc07_kN != null ? Math.abs(vu) > vc07_kN : null; // null = unknown
 
     // --- longitudinal: bar diameter on every face, ρmin on the tension face ---
-    for (const [face, name, cnt] of [["Top", s.topName, s.topNum], ["Bot", s.botName, s.botNum]] as const) {
-      const d = dia(name);
-      const n = num(cnt);
-      if (!d || !(n > 0)) continue;
+    for (const [face, st] of [["Top", top], ["Bot", bot]] as const) {
+      if (!(st.as > 0)) continue;
+      const d = Math.min(...st.dias);
       const dMin = h_mm >= 300 ? 10 : 8;
       if (d < dMin) found.push({ sector: key, issue: { kind: `barDia${face}` as const, actual: d, limit: dMin, demandKnown: true } });
       if (!conc || !main || !TENSION_FACE[key][face === "Top" ? "top" : "bot"]) continue;
-      const rho = (100 * barArea_mm2(d) * n) / (b_mm * h_mm);
+      const rho = (100 * st.as) / (b_mm * h_mm);
       const lim = seismic ? beamRhoMinSeismic(seismic, key === "M" ? "span" : "support", conc.ft, main.fy) : rhoMin!;
       if (rho < lim - 1e-9)
         found.push({ sector: key, issue: { kind: `${seismic ? "seisRhoMin" : "rhoMin"}${face}` as GbDetailKind, actual: r3(rho), limit: r3(lim), demandKnown: true } });
@@ -120,9 +117,9 @@ export function gbBeamDetailing(
 
     // --- seismic beam-end rules (I/J): ρmax, x/h0, bottom/top ratio ---
     const isEnd = key !== "M";
-    const asTop = area(s.topName, s.topNum);
-    const asBot = area(s.botName, s.botNum);
-    const h0top = h_mm - dt_mm;
+    const asTop = top.as;
+    const asBot = bot.as;
+    const h0top = h_mm - top.dc;
     let rhoEnd = 0;
     if (seismic && isEnd && asTop > 0 && h0top > 0) {
       rhoEnd = (100 * asTop) / (b_mm * h0top);
@@ -145,7 +142,7 @@ export function gbBeamDetailing(
     const legs = num(s.shearLeg);
     if (!sd || !(sp > 0)) continue;
     if (seismic && isEnd) {
-      const longDias = [asTop > 0 ? dia(s.topName) : null, asBot > 0 ? dia(s.botName) : null].filter((d): d is number => !!d);
+      const longDias = [...top.dias, ...bot.dias];
       const dense = beamDenseStirrup(seismic, h_mm, longDias.length ? Math.min(...longDias) : Infinity, rhoEnd);
       if (sp > dense.sMax + 1e-9) found.push({ sector: key, issue: { kind: "seisDenseS", actual: sp, limit: Math.round(dense.sMax * 10) / 10, demandKnown: true } });
       if (sd < dense.dMin) found.push({ sector: key, issue: { kind: "seisDenseDia", actual: sd, limit: dense.dMin, demandKnown: true } });
@@ -169,13 +166,10 @@ export function gbBeamDetailing(
   // --- seismic full-length bars (M top/bottom vs both ends) ---
   if (seismic) {
     const dThrough = beamThroughMinDia(seismic);
-    for (const [face, nm, ct] of [["Top", "topName", "topNum"], ["Bot", "botName", "botNum"]] as const) {
-      const m = sectors.M;
-      const n = num(m[ct]);
-      const d = dia(m[nm]);
-      if (!d || !(n > 0)) continue;
-      const have = barArea_mm2(d) * n;
-      const endMax = Math.max(area(sectors.I[nm], sectors.I[ct]), area(sectors.J[nm], sectors.J[ct]));
+    for (const [face, f, cover] of [["Top", "top", dt_mm], ["Bot", "bot", db_mm]] as const) {
+      const { as: have, n } = faceSteel(sectors.M, f, dia, cover);
+      if (!(have > 0)) continue;
+      const endMax = Math.max(faceSteel(sectors.I, f, dia, cover).as, faceSteel(sectors.J, f, dia, cover).as);
       const need = Math.max(2 * barArea_mm2(dThrough), seismic <= 2 ? endMax / 4 : 0);
       if (n < 2 || have < need - 1e-6) found.push({ sector: "M", issue: { kind: `seisThrough${face}` as const, actual: Math.round(have), limit: Math.round(need), demandKnown: true } });
     }

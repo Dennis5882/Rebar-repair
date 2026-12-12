@@ -33,6 +33,8 @@ function bars(count: string, label: string, grade: string, dia: DiaOf): string |
   return n && d ? `${n}${grade}${round(d)}` : null;
 }
 
+const twoRows = (upper: string | null, lower: string | null): string | null => (upper && lower ? `${upper}/${lower}` : upper ?? lower);
+
 // One stirrup zone, or null when its bar/spacing is missing.
 interface Zone {
   d: number;
@@ -83,8 +85,9 @@ export function beamPingfa(
   const gv = gbGradeLetter(fyt);
   if (!g || !gv) return null;
   const { I, M, J } = sectors;
-  const top = (s: SectorFormValues) => bars(s.topNum, s.topName, g, dia);
-  const bot = (s: SectorFormValues) => bars(s.botNum, s.botName, g, dia);
+  // Two layers are written upper row first: top = outer/inner, bottom = inner/outer.
+  const top = (s: SectorFormValues) => twoRows(bars(s.topNum, s.topName, g, dia), bars(s.top2Num, s.top2Name || s.topName, g, dia));
+  const bot = (s: SectorFormValues) => twoRows(bars(s.bot2Num, s.bot2Name || s.botName, g, dia), bars(s.botNum, s.botName, g, dia));
 
   const through = top(M);
   const mBot = bot(M);

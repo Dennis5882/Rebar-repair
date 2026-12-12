@@ -10,10 +10,11 @@ import { parseServiceMoments } from "../src/lib/gbCrack.js";
 // DESIGN/RC/KDS-41-20-2022/BC-TABLE) — a read of results the user already
 // generated in Gen NX's own UI. Handles BOTH a single element (`elemKey`, for
 // the per-section "결과값 불러오기") and a batch (`elemKeys[]`, for the board-
-// wide "전 단면 결과값 불러오기"). The batch path queries each element on its
-// OWN call, sequentially, because BC-TABLE's `MEMB` column can't be trusted to
-// demux a multi-element response back to the requested elements (Gen NX merges
-// adjacent beams into one design member — see genxn-api-schema-findings).
+// wide "전 단면 결과값 불러오기"). The batch path reads up to BATCH_CHUNK
+// elements per call and splits the rows by MEMB (Gen NX 2027, live 2026-12-12:
+// 98 elements in one call = 5.7 s and each element's rows equal its own
+// single-element read; one call per element cost ~0.7 s each and ran past the
+// budget). A chunk that fails falls back to one call per element.
 //
 // Beam single + batch AND the column/wall member checks all live in ONE
 // function on purpose: the Hobby plan caps a deployment at 12 Serverless
@@ -56,6 +57,9 @@ const ANAL_TIMEOUT_MS = 25000;
 // section. Query timeout stays short; the whole loop stops before the
 // function ceiling and returns a clean partial result.
 const PER_CALL_TIMEOUT_MS = 7000;
+// CC/WC/BRC-TABLE: Gen NX 2027 checks on read, so the first read after an
+// analysis can take several seconds (a 7 s cap timed out live 2026-12-12).
+const MEMBER_TABLE_TIMEOUT_MS = 20000;
 const TOTAL_BUDGET_MS = 55000;
 export const config = { maxDuration: 60 };
 
@@ -79,12 +83,12 @@ interface DemandPoint {
 
 // The single-element BC-TABLE request body. Requesting UNIT explicitly makes
 // the response come back in kN·m / kN regardless of the model's display unit.
-function bcTableBody(elemNum: number) {
+function bcTableBody(elemNums: number | number[]) {
   return {
     Argument: {
       TABLE_TYPE: "MEMB",
       PRI_SORT: 1,
-      ELEMS: { KEYS: [elemNum] },
+      ELEMS: { KEYS: Array.isArray(elemNums) ? elemNums : [elemNums] },
       RESULT: 0,
       UNIT: { FORCE: "KN", DIST: "M" },
       // COMPONENTS is a strict column filter: anything parseBcTable reads must
@@ -166,6 +170,40 @@ function parseBcTable(data: any): Record<SectorKey, DemandPoint> {
   return out;
 }
 
+// Multi-element BC-TABLE: rows split by their MEMB cell, each group parsed as
+// a single-element table.
+function parseBcTableByMemb(data: any): Record<string, Record<SectorKey, DemandPoint>> {
+  const table = data && typeof data === "object" ? (Object.values(data)[0] as any) : null;
+  const head: string[] = table?.HEAD || [];
+  const rows: string[][] = table?.DATA || [];
+  const membIdx = head.indexOf("MEMB");
+  if (membIdx < 0) return {};
+  const groups: Record<string, string[][]> = {};
+  for (const row of rows) (groups[String(row[membIdx]).trim()] ??= []).push(row);
+  const out: Record<string, Record<SectorKey, DemandPoint>> = {};
+  for (const [memb, g] of Object.entries(groups)) out[memb] = parseBcTable({ T: { HEAD: head, DATA: g } });
+  return out;
+}
+
+const BATCH_CHUNK = 50;
+const BATCH_CALL_TIMEOUT_MS = 20000;
+
+// Up to BATCH_CHUNK elements in one BC-TABLE call; null when the call fails
+// (timeout, error body such as a deleted element) so the caller can fall back.
+async function fetchMany(base: string, apiKey: string, elemNums: number[]): Promise<Record<string, Record<SectorKey, DemandPoint>> | null> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), BATCH_CALL_TIMEOUT_MS);
+  try {
+    const result = await fetchMidas(`${base}${BC_TABLE_PATH}`, apiKey, { method: "POST", signal: controller.signal, body: bcTableBody(elemNums) });
+    if (!result.ok || bcTableErrorMessage(result.data)) return null;
+    return parseBcTableByMemb(result.data);
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 // BC-TABLE returns HTTP 200 even for a real error (e.g. an orphaned element:
 // `{"error":{"message":"Element N does not exist."}}`). Returns the message
 // when the body is that error shape, else null.
@@ -213,8 +251,13 @@ async function runAnal(base: string, apiKey: string, analPath: string, arg: Reco
       signal: controller.signal,
       body: { Argument: arg },
     });
-    if (!r.ok) return r.error;
-    return r.data?.error?.message ? String(r.data.error.message) : null;
+    const msg = !r.ok ? r.error : r.data?.error?.message ? String(r.data.error.message) : null;
+    // Gen NX 2027 runs the KDS-path *-ANAL for KDS 41 20 models only: a TWN/GB
+    // model answers 400 "Current design code is not KDS 41 20 : 2022." (live
+    // 2026-12-12). Not a failure: BC-TABLE re-checks on read with the current
+    // rebar and analysis (a weakened beam read NG with no *-ANAL), so read on.
+    if (msg && /design code is not KDS/i.test(msg)) return null;
+    return msg;
   } catch {
     return null; // hang/timeout: results may already be committed
   } finally {
@@ -281,7 +324,7 @@ const brcTableBody = (elems?: number[]) => ({
 // Read a member table (already-committed results — no ANAL), or an error body.
 async function readMemberTable(base: string, apiKey: string, tablePath: string, body: unknown): Promise<{ data?: any; error?: string }> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), PER_CALL_TIMEOUT_MS);
+  const timeout = setTimeout(() => controller.abort(), MEMBER_TABLE_TIMEOUT_MS);
   try {
     const r = await fetchMidas(`${base}${tablePath}`, apiKey, { method: "POST", signal: controller.signal, body });
     if (!r.ok) return { error: r.error };
@@ -441,13 +484,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (needsAnalysis(analErr)) return res.json({ ok: true, byElem: {}, needAnalysis: true });
     const byElem: Record<string, Record<SectorKey, DemandPoint>> = {};
     let partial = false;
-    for (const { key, num } of targets) {
-      if (Date.now() - start > TOTAL_BUDGET_MS) {
-        partial = true; // out of time — return what we have
-        break;
+    for (let i = 0; i < targets.length && !partial; i += BATCH_CHUNK) {
+      const chunk = targets.slice(i, i + BATCH_CHUNK);
+      const many = Date.now() - start > TOTAL_BUDGET_MS ? null : await fetchMany(base, apiKey, chunk.map((x) => x.num));
+      for (const { key, num } of chunk) {
+        if (Date.now() - start > TOTAL_BUDGET_MS) {
+          partial = true; // out of time — return what we have
+          break;
+        }
+        const bySector = many ? many[String(num)] : await fetchOne(base, apiKey, num);
+        if (bySector && Object.keys(bySector).length > 0) byElem[key] = bySector;
       }
-      const bySector = await fetchOne(base, apiKey, num);
-      if (bySector && Object.keys(bySector).length > 0) byElem[key] = bySector;
     }
     return res.json({ ok: true, byElem, partial });
   }

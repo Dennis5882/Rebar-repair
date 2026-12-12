@@ -65,7 +65,7 @@ from the old date-keyed entries (ids `dYYMMDD` kept).
 Tests cover the pure conversion/math helpers only (no live API): `keyRange`,
 `beamRebarForm`, `columnRebarForm`, `wallRebarForm`, `rcBeamCheck`, `beamBoard`
 (`genVerdictFromDemand`), `memberCheck` (`memberVerdictFromRows` + the CC/WC/BRC
-table parsers), `rcCodePresets` (live-verified GB bar labels), `kdsDetailing` (KDS stirrup spacing / Av,min / 1.2Mcr), `gbDetailingPingfa` (GB detailing + 平法), `gbSeismic` (GB seismic-grade tables + column/wall evaluators), `gbCrack` (GB 50010 7.1.2 crack width + BEAMFORCE parser), `gbMemberClass` (column position + 底部加强部位), `storyStrength` (CAPACITY_IRREGULARITY parser + JGJ 3 3.5.3 verdict), `wallSvg` (END_REBAR.NUM drawn per end). Add a test
+table parsers), `rcCodePresets` (live-verified GB bar labels), `beamSteel` (2-layer As/centroid, GB layer gap), `kdsDetailing` (KDS stirrup spacing / Av,min / 1.2Mcr), `gbDetailingPingfa` (GB detailing + 平法), `gbSeismic` (GB seismic-grade tables + column/wall evaluators), `gbCrack` (GB 50010 7.1.2 crack width + BEAMFORCE parser), `gbMemberClass` (column position + 底部加强部位), `storyStrength` (CAPACITY_IRREGULARITY parser + JGJ 3 3.5.3 verdict), `wallSvg` (END_REBAR.NUM drawn per end). Add a test
 alongside when you touch one of these. `apiLayout`
 guards the function budget structurally (no subdirs / no helper files / ≤11
 route files under `api/`).
@@ -249,6 +249,23 @@ route files under `api/`).
   (`stressUnit`, ×10 pairing). TWN-USD100/92 stay unlinked: no source text in the KB. `/ope/LCOM-CONC`
   auto-gen is KDS-only; a 16-storey column recheck can exceed the 32 s app timeout ⇒ read back (the UI
   shows "still running", `statusMsg.isRecheckPending`).
+- **Gen NX 2027 (v1.1, Build 12/07/2026), live 2026-12-12 on a TWN model (`tw_rebb_ST`):**
+  - **REBB `LAYER2` = 2nd bar layer.** A PUT without `LAYER2` keeps the stored 2nd layer, and `NUM 0` removes it.
+    So `buildBeamSector` always sends `LAYER2` (NUM 0 when blank). A record can hold `LAYER1 NUM 0` + `LAYER2`
+    (Gen NX stores it); the board blocks that on save (`beamFormIssue`).
+  - All 98 sections round-tripped identically through `fillFromPayload`/`buildBeamPayload`. Writes went through
+    the app's own `api/rebar` (add/omit/remove/own size/single station, edit/clear existing) and were restored
+    identically.
+  - **The KDS-path `*-ANAL` runs for KDS 41 20 models only.** TWN/GB answer HTTP 400 "Current design code is not
+    KDS 41 20 : 2022." `runAnal` treats that as no error, because BC-TABLE checks on read: a weakened beam read NG
+    after `/doc/ANAL` with no BC-ANAL, and read OK again after the restore.
+  - **BC-TABLE takes many `ELEMS` per call**: 98 elements in 5.7 s, with rows identical to single reads.
+    Per-element calls cost about 0.7 s each and ran past the 55 s budget. The batch now reads 50 per call and
+    falls back to per-element calls.
+  - **CC-TABLE dropped from 56 to 14 rows** (1F columns only) after a few `/doc/ANAL` runs, even with no time
+    limit. `ELEMS` for a missing element answers `[]`. Cause unknown ⇒ dev team check needed. Member-table reads
+    now allow 20 s.
+  - `CAPACITY_IRREGULARITY`, the `*-REPORT` exports and the bar-label/unit reads are unchanged.
 - **Themes**: dark/light/teal via `<html data-theme>` (`src/lib/theme.ts`, key `rebar_theme`, inline script
   in `index.html`); tokens in `style.css`, `--on-accent` for text on the accent.
 

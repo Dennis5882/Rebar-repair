@@ -2,6 +2,7 @@ import type { SectorKey } from "../types/rebar";
 import { SECTORS } from "../types/rebar";
 import { barArea_mm2, flexuralCapacity, shearCapacity } from "./rcBeamCheck";
 import { toModelDiameter } from "../data/rcCodePresets";
+import { faceSteel } from "./beamSteel";
 import type { SectorFormValues } from "./beamRebarForm";
 import type { DemandBySector, MatProps } from "./beamBoard";
 import { TENSION_FACE, foldBySector } from "./detailIssues";
@@ -65,16 +66,8 @@ export function twBeamDetailing(
   const { fck, fy, fyt } = mat;
   if (!(fck > 0 && fy > 0 && b_mm > 0 && h_mm > 0)) return [];
   const sqrtFck = Math.sqrt(fck);
-  const dNeg = h_mm - dt_mm;
-  const dPos = h_mm - db_mm;
-  const d = Math.max(dNeg, dPos) || h_mm;
   const fytEff = Math.min(fyt, smf ? 550 : 420); // 表20.2.2.4(a): stirrups ≤ 420 (550 special seismic)
   const dia = (label: string) => (label ? toModelDiameter(materialDB, label, "mm") : null);
-  const area = (name: string, cnt: string) => {
-    const dd = dia(name);
-    const n = num(cnt);
-    return dd && n > 0 ? barArea_mm2(dd) * n : 0;
-  };
 
   const found: { sector: SectorKey; issue: Omit<TwDetailIssue, "sectors"> }[] = [];
 
@@ -86,16 +79,21 @@ export function twBeamDetailing(
   for (const key of SECTORS) {
     const s = sectors[key];
     const dem = demand[key];
+    const top = faceSteel(s, "top", dia, dt_mm);
+    const bot = faceSteel(s, "bot", dia, db_mm);
+    const dNeg = h_mm - top.dc;
+    const dPos = h_mm - bot.dc;
+    const d = Math.max(dNeg, dPos) || h_mm;
     const isEnd = key !== "M";
 
     // --- flexural minimum As,min on the tension face (9.6.1.2 / 9.6.1.3) ---
-    const faces: { kind: "asMinTop" | "asMinBot"; name: string; cnt: string; dd: number; mu?: number }[] = [
-      { kind: "asMinTop", name: s.topName, cnt: s.topNum, dd: dNeg, mu: dem?.muNeg },
-      { kind: "asMinBot", name: s.botName, cnt: s.botNum, dd: dPos, mu: dem?.muPos },
+    const faces: { kind: "asMinTop" | "asMinBot"; as: number; dd: number; mu?: number }[] = [
+      { kind: "asMinTop", as: top.as, dd: dNeg, mu: dem?.muNeg },
+      { kind: "asMinBot", as: bot.as, dd: dPos, mu: dem?.muPos },
     ];
     for (const f of faces) {
       if (!TENSION_FACE[key][f.kind === "asMinTop" ? "top" : "bot"]) continue;
-      const as = area(f.name, f.cnt);
+      const as = f.as;
       if (!(as > 0 && f.dd > 0)) continue;
       const asMin = (Math.max(0.25 * sqrtFck, 1.4) / fy) * b_mm * f.dd;
       if (as >= asMin - 1e-6) continue;
@@ -108,8 +106,7 @@ export function twBeamDetailing(
     // --- smf longitudinal: ρ ≤ min((f'c+10)/(4fy), 0.025) on each face (18.3.3.1) ---
     if (smf) {
       const rhoMax = Math.min((fck + 10) / (4 * fy), 0.025);
-      for (const [face, nm, ct, dd] of [["Top", s.topName, s.topNum, dNeg], ["Bot", s.botName, s.botNum, dPos]] as const) {
-        const as = area(nm, ct);
+      for (const [face, as, dd] of [["Top", top.as, dNeg], ["Bot", bot.as, dPos]] as const) {
         if (!(as > 0 && dd > 0)) continue;
         const rho = as / (b_mm * dd);
         if (rho > rhoMax + 1e-9)
@@ -127,7 +124,7 @@ export function twBeamDetailing(
       const sMax = high ? Math.min(d / 4, 300) : Math.min(d / 2, 600);
       if (smf && isEnd) {
         // 18.3.4.4: smallest main flexural bar governs the 6db / 5.5db / 5db limb.
-        const longDias = [area(s.topName, s.topNum) > 0 ? dia(s.topName) : null, area(s.botName, s.botNum) > 0 ? dia(s.botName) : null].filter((x): x is number => !!x);
+        const longDias = [...top.dias, ...bot.dias];
         const db = longDias.length ? Math.min(...longDias) : Infinity;
         const mult = fy <= 420 ? 6 : fy <= 490 ? 5.5 : 5;
         const dense = Math.min(d / 4, 150, mult * db);
@@ -155,18 +152,19 @@ export function twBeamDetailing(
   // --- smf: ≥ 2 continuous bars top and bottom (M station), 18.3.3.1 ---
   if (smf) {
     const m = sectors.M;
-    for (const [face, ct] of [["Top", m.topNum], ["Bot", m.botNum]] as const) {
-      const n = num(ct);
+    for (const [face, n] of [["Top", faceSteel(m, "top", dia, dt_mm).n], ["Bot", faceSteel(m, "bot", dia, db_mm).n]] as const) {
       if (n > 0 && n < 2) found.push({ sector: "M", issue: { kind: `smfThrough${face}` as TwDetailKind, actual: n, limit: 2, demandKnown: true } });
     }
     // --- smf: positive Mn at the joint face ≥ ½ negative Mn (18.3.3.2) ---
     for (const key of ["I", "J"] as const) {
       const s = sectors[key];
-      const asTop = area(s.topName, s.topNum);
-      const asBot = area(s.botName, s.botNum);
+      const top = faceSteel(s, "top", dia, dt_mm);
+      const bot = faceSteel(s, "bot", dia, db_mm);
+      const asTop = top.as;
+      const asBot = bot.as;
       if (!(asTop > 0 && asBot > 0)) continue;
-      const neg = flexuralCapacity("TWN_ACI", fck, fy, b_mm, dNeg, asTop);
-      const pos = flexuralCapacity("TWN_ACI", fck, fy, b_mm, dPos, asBot);
+      const neg = flexuralCapacity("TWN_ACI", fck, fy, b_mm, h_mm - top.dc, asTop);
+      const pos = flexuralCapacity("TWN_ACI", fck, fy, b_mm, h_mm - bot.dc, asBot);
       if (neg && pos && pos.Mn_kNm < 0.5 * neg.Mn_kNm - 1e-6)
         found.push({ sector: key, issue: { kind: "smfMoment", actual: round(pos.Mn_kNm), limit: round(0.5 * neg.Mn_kNm), demandKnown: true } });
     }

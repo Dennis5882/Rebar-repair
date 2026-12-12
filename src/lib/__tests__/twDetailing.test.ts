@@ -8,7 +8,7 @@ const MAT = { fck: 28, fy: 420, fyt: 420 };
 const sec = (p: Partial<SectorFormValues>): SectorFormValues => ({
   topName: "D22", topNum: "4", botName: "D22", botNum: "4",
   shearName: "D10", shearLeg: "2", shearDist: "200",
-  skinName: "", skinNum: "", ...p,
+  skinName: "", skinNum: "", top2Name: "", top2Num: "", bot2Name: "", bot2Num: "", ...p,
 });
 const all = (p: Partial<SectorFormValues>) => ({ I: sec(p), M: sec(p), J: sec(p) });
 

@@ -21,7 +21,7 @@ const DB = "GB/T 1499.2";
 const MAT = { fck: 30, fy: 400, fyt: 400 }; // C30 (fc 14.3, ft 1.43), HRB400 (fy 360)
 const sec = (p: Partial<SectorFormValues> = {}): SectorFormValues => ({
   topName: "d20", topNum: "3", botName: "d20", botNum: "3",
-  shearName: "d8", shearLeg: "2", shearDist: "200", skinName: "", skinNum: "", ...p,
+  shearName: "d8", shearLeg: "2", shearDist: "200", skinName: "", skinNum: "", top2Name: "", top2Num: "", bot2Name: "", bot2Num: "", ...p,
 });
 const ends = (end: Partial<SectorFormValues>, mid: Partial<SectorFormValues> = {}) => ({ I: sec(end), M: sec(mid), J: sec(end) });
 const kinds = (r: { issues: { kind: string }[] }) => r.issues.map((x) => x.kind);
