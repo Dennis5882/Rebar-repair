@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useI18n } from "../i18n/useI18n";
 import { useEscapeClose } from "../lib/useEscapeClose";
 import { CodeReferenceSection } from "./CodeReferenceSection";
-import { OPEN_RELEASE_NOTES, RELEASES } from "../lib/releaseNotes";
+import { OPEN_RELEASE_NOTES, RELEASES, releaseLines } from "../lib/releaseNotes";
 import { useDesignCode } from "../context/DesignCodeContext";
 import { rcCheckFamily, type RcFormulaFamily } from "../data/rcCodePresets";
 
@@ -16,7 +16,7 @@ const CODE_TABS: { fam: RcFormulaFamily; label: string; key: string }[] = [
 const FAQ = [1, 2, 3, 4, 5, 6];
 
 export function GuideDrawer() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { designCode } = useDesignCode();
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<"guide" | "release">("guide");
@@ -142,17 +142,19 @@ export function GuideDrawer() {
             </>
           ) : (
             <div className="release-notes">
-              {RELEASES.map((r) => (
-                <div className="release-entry" key={r.version}>
-                  <div className="release-date">
-                    <span className="release-ver">v{r.version}</span> · {r.date}{r.time ? ` ${r.time}` : ""}
-                  </div>
+              {RELEASES.map((r, i) => (
+                <details className="release-entry" key={r.version} open={i === 0}>
+                  <summary className="release-date">
+                    <span className="release-ver">v{r.version}</span>
+                    {r.version === __APP_VERSION__ && <span className="release-cur">{t("guide.releaseCurrent")}</span>}
+                    <span className="release-when">{r.date} {r.time} KST</span>
+                  </summary>
                   <ul>
-                    {Array.from({ length: r.items }, (_, i) => (
-                      <li key={i}>{t(`guide.release.${r.id}.item${i + 1}`)}</li>
+                    {releaseLines(r.id, lang).map((line, k) => (
+                      <li key={k}>{line}</li>
                     ))}
                   </ul>
-                </div>
+                </details>
               ))}
             </div>
           )}

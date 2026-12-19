@@ -1,0 +1,646 @@
+{
+  "v1_13_1": {
+    "ko": [
+      "릴리즈 노트를 버전별로 접고 펼 수 있습니다. 최신 버전만 열려 있고, 지금 쓰는 버전에 \"현재 버전\"이 표시됩니다.",
+      "모든 버전에 릴리스 시각(KST)을 표시합니다. 시각이 없던 초기 버전(1.0.0–1.6.6)도 채웠습니다."
+    ],
+    "en": [
+      "Release notes now collapse per version: only the newest is open, and the version you are running is marked \"Current\".",
+      "Every version shows its release time (KST), including the early versions (1.0.0–1.6.6) that had none."
+    ],
+    "zh-TW": [
+      "更新日誌可依版本展開或收合：只展開最新版本，並在目前使用的版本標示「目前版本」。",
+      "所有版本都顯示發布時間（KST），原本沒有時間的早期版本（1.0.0–1.6.6）也已補上。"
+    ],
+    "zh-CN": [
+      "更新日志可按版本展开或收起：只展开最新版本，并在当前使用的版本标注“当前版本”。",
+      "所有版本都显示发布时间（KST），原本没有时间的早期版本（1.0.0–1.6.6）也已补上。"
+    ]
+  },
+  "v1_13_0": {
+    "ko": [
+      "사용 설명서를 새로 썼습니다: 시작하기, 저장 → 해석 실행 → 재검토 순서, 설계기준별 차이(KDS·TWN·GB, 모델의 기준이 먼저 열림), 자주 나오는 메시지 대처법.",
+      "재검토 안내에서 \"KDS 41 20 모델 필요\" 문구를 뺐습니다. 대만·GB 모델도 재검토됩니다.",
+      "보 편집 창에 \"Gen NX 상세 검토\" 표를 추가했습니다. CHK_RBR 판정에 쓰인 Gen NX 값(ρ 최소–최대, 주근·스터럽 간격, 스터럽 Av/s)을 I·M·J별로 보여 주며, 저장 후 재검토한 행에서는 이와 겹치는 앱 경고(간격·최소 철근량)를 빼고 보여 줍니다.",
+      "Gen NX가 해석을 하지 않았거나 해석이 실패했는데 \"해석 실행\"이 성공으로 표시되던 문제를 고쳤습니다. 이제 Gen NX의 메시지를 그대로 보여 줍니다.",
+      "Gen NX가 보를 \"NG\" 대신 모드 코드로 불합격 처리할 때(예: 스터럽 간격 초과 CHK_RBR \"V\", CHK_STR \"PM-\") 보가 OK로 보이던 문제를 고쳤습니다. 기둥·벽·가새는 원래 이렇게 판정했습니다."
+    ],
+    "en": [
+      "The user guide is rewritten: getting started, the save → analysis → re-check flow, what differs by design code (KDS, TWN, GB; the model's code opens first), and troubleshooting for common messages.",
+      "Re-check messages no longer say a KDS 41 20 model is required; Taiwan and GB models are re-checked too.",
+      "Beam drawer: a \"Gen NX detailing check\" table shows Gen NX's own values behind CHK_RBR at I/M/J (ρ against min–max, bar and stirrup spacing, stirrup Av/s). Once a row is saved and re-checked, the app's duplicate spacing and minimum-reinforcement warnings give way to it.",
+      "\"Run analysis\" no longer reports success when Gen NX analysed nothing or the analysis failed; Gen NX's own message is shown instead.",
+      "A beam now reads NG when Gen NX fails it with a mode code (e.g. CHK_RBR \"V\" for too-wide stirrups, CHK_STR \"PM-\"), not only with a literal \"NG\"; columns, walls and braces already did."
+    ],
+    "zh-TW": [
+      "重寫使用說明：開始使用、儲存 → 執行分析 → 重新檢核的順序、各設計規範的差異（KDS、TWN、GB，先開啟模型所用規範）以及常見提示的處理方式。",
+      "重新檢核提示不再顯示「需 KDS 41 20 模型」；台灣與 GB 模型同樣可以重新檢核。",
+      "梁編輯視窗新增「Gen NX 細部檢核」表，依 I・M・J 顯示 CHK_RBR 判定所用的 Gen NX 數值（ρ 最小–最大、主筋・箍筋間距、箍筋 Av/s）；儲存並重新檢核後，與之重複的應用提示（間距・最少鋼筋量）不再顯示。",
+      "修正 Gen NX 未進行分析或分析失敗時，「執行分析」仍顯示成功的問題；現在直接顯示 Gen NX 的提示訊息。",
+      "修正 Gen NX 以模式代碼（如箍筋間距超限 CHK_RBR「V」、CHK_STR「PM-」）而非「NG」判定梁不合格時，梁仍顯示 OK 的問題；柱・牆・支撐原本即依此判定。"
+    ],
+    "zh-CN": [
+      "重写使用说明：开始使用、保存 → 运行分析 → 重新验算的顺序、各设计规范的差异（KDS、TWN、GB，先打开模型所用规范）以及常见提示的处理方法。",
+      "重新验算提示不再显示“需 KDS 41 20 模型”；台湾与 GB 模型同样可以重新验算。",
+      "梁编辑窗口新增“Gen NX 构造验算”表，按 I・M・J 显示 CHK_RBR 判定所用的 Gen NX 数值（ρ 最小–最大、纵筋・箍筋间距、箍筋 Av/s）；保存并重新验算后，与之重复的应用提示（间距・最小配筋）不再显示。",
+      "修正 Gen NX 未进行分析或分析失败时，“运行分析”仍显示成功的问题；现在直接显示 Gen NX 的提示信息。",
+      "修正 Gen NX 以模式代码（如箍筋间距超限 CHK_RBR “V”、CHK_STR “PM-”）而非“NG”判定梁不合格时，梁仍显示 OK 的问题；柱・墙・支撑原本即按此判定。"
+    ]
+  },
+  "v1_12_0": {
+    "ko": [
+      "보 편집창에서 상부·하부 2단 철근의 규격과 개수를 입력·저장할 수 있습니다. 예상 내력과 KDS·대만·GB 상세 경고, GB 균열폭·平法 표기에 2단 철근을 반영합니다(두 단 순간격은 설계기준 최소값으로 가정).",
+      "1단 없이 2단만 입력하면 저장 전에 안내하고 막습니다(그대로 보내면 그 면의 철근이 저장되지 않습니다).",
+      "Gen NX 2027 대응: 보 결과를 여러 요소씩 묶어 읽어 전체 재검토가 빨라졌고(98개 단면 55초 → 7초), 대만·GB 모델의 재검토가 KDS 전용 거부로 끊기지 않으며, 기둥·벽·가새 결과 읽기 제한 시간을 늘렸습니다.",
+      "프로젝트 리뷰 탭의 3D 형상·모델 정보·층간 전단강도비 카드를 같은 형식(제목 → 버튼 → 설명)으로 맞추고, 영어·한국어 제목의 중국 기준 용어를 뺐습니다.",
+      "연결하면 모델의 설계기준과 저장된 철근 이름을 읽어, 설계기준과 철근 규격을 모델에 맞춰 자동으로 선택합니다. 바꾼 값이 모델과 다르면 경고하고 \"모델 값으로\" 버튼을 보여 줍니다."
+    ],
+    "en": [
+      "The beam editor now edits a 2nd bar layer (size and count) on the top and bottom faces. The estimate, the KDS/Taiwan/GB detailing warnings, GB crack width and 平法 notation include it (the clear gap between layers is taken as the code minimum).",
+      "A 2nd layer without a 1st layer is blocked before saving, with a note (sent as is, that face's bars would not be saved).",
+      "Gen NX 2027: beam results are read many elements per call, so a full recheck is much faster (98 sections: 55 s → 7 s); Taiwan/GB rechecks no longer stop at the KDS-only refusal; column/wall/brace result reads get a longer time limit.",
+      "The Project Review cards (3D view, model summary, storey shear strength ratio) now share one layout (title, button, note), and the English/Korean title no longer carries the Chinese code term.",
+      "On connect, the design code and rebar standard follow the model (its design code and the bar names already stored). A choice that differs from the model shows a warning with a \"Use the model's\" button."
+    ],
+    "zh-TW": [
+      "梁編輯窗可輸入並儲存上部、下部第二層鋼筋的規格與數量。預估強度、KDS/台灣/GB 細部提示、GB 裂縫寬度與平法標註都會計入第二層（兩層淨間距以規範最小值假設）。",
+      "只有第二層而沒有第一層時，儲存前會提示並阻止（直接送出會使該側鋼筋未被儲存）。",
+      "支援 Gen NX 2027：梁結果改為多個單元一次讀取，全部重新檢核更快（98 個斷面 55 秒 → 7 秒）；台灣/GB 模型的重新檢核不再因僅限 KDS 的拒絕而中斷；柱、牆、支撐結果讀取的時限已放寬。",
+      "專案概覽頁的 3D 形狀、模型資訊、樓層受剪承載力比卡片統一為相同版面（標題、按鈕、說明）。",
+      "連線後讀取模型的設計規範與已存鋼筋名稱，自動選擇對應的設計規範與鋼筋規格；與模型不一致時顯示警告和「改用模型設定」按鈕。"
+    ],
+    "zh-CN": [
+      "梁编辑窗可输入并保存上部、底部第二排钢筋的规格与数量。预估承载力、KDS/台湾/GB 构造提示、GB 裂缝宽度与平法标注都会计入第二排（两排净间距按规范最小值假定）。",
+      "只有第二排而没有第一排时，保存前会提示并阻止（直接发送会导致该侧钢筋未被保存）。",
+      "适配 Gen NX 2027：梁结果改为多个单元一次读取，全部重新验算更快（98 个截面 55 秒 → 7 秒）；台湾/GB 模型的重新验算不再因仅限 KDS 的拒绝而中断；柱、墙、支撑结果读取的时限已放宽。",
+      "项目概览页的三维视图、模型信息、楼层受剪承载力比卡片统一为同一版式（标题、按钮、说明）。",
+      "连接后读取模型的设计规范与已存钢筋名称，自动选择对应的设计规范与钢筋规格；与模型不一致时显示警告和“改用模型设置”按钮。"
+    ]
+  },
+  "v1_11_2": {
+    "ko": [
+      "업데이트 내역에 릴리스 날짜뿐 아니라 시간(KST)도 함께 표시합니다."
+    ],
+    "en": [
+      "Release notes now show the release time (KST) as well as the date."
+    ],
+    "zh-TW": [
+      "更新紀錄現在除日期外還顯示發布時間（KST）。"
+    ],
+    "zh-CN": [
+      "更新记录现在除日期外还显示发布时间（KST）。"
+    ]
+  },
+  "v1_11_1": {
+    "ko": [
+      "공유 링크 미리보기가 언어별로 표시됩니다(/ko/, /en/, /zh-CN/, /zh-TW/ 경로). 해당 경로로 열면 그 언어로 시작합니다."
+    ],
+    "en": [
+      "Shared links now preview in the matching language (/ko/, /en/, /zh-CN/, /zh-TW/ paths); opening such a link starts the app in that language."
+    ],
+    "zh-TW": [
+      "分享連結的預覽現在會依語言顯示（/ko/、/en/、/zh-CN/、/zh-TW/ 路徑），開啟該連結即以對應語言啟動。"
+    ],
+    "zh-CN": [
+      "分享链接的预览现在会按语言显示（/ko/、/en/、/zh-CN/、/zh-TW/ 路径），打开该链接即以对应语言启动。"
+    ]
+  },
+  "v1_11_0": {
+    "ko": [
+      "대만 코드(TWN-USD112) 보에 상세 규정 경고를 추가했습니다 — 최소 휨철근량, 최소 전단철근량, 스터럽 최대 간격 (112년판 9.6.1.2·9.6.3.4·표9.7.6.2.2).",
+      "설계기준 패널에서 대만 특수 모멘트골조를 고르면 18.3절 보 규정(폭, 철근비 상한, 정·부모멘트 비, 연속철근, 단부 스터럽 간격)도 함께 검토합니다.",
+      "대만 코드의 전단 스터럽 항복강도를 4,200 kgf/cm²(420 MPa)로 제한해 예상 전단강도를 계산합니다 (표20.2.2.4(a)).",
+      "대만 코드 보드의 기본 재료값을 f'c 28 MPa(≈280 kgf/cm²)·SD420으로 시작하고, 철근 선택 목록에 #번호를 함께 표시합니다 (예: D13 (#4)).",
+      "대만 특수 모멘트골조를 고르면 기둥(18.4: 최소 치수, 철근비 1~6%, 구속구간 띠철근 간격·Ash, hx)과 벽 웨브(18.7.2: 분포철근비 0.25%, 간격 450 mm, 2겹)도 함께 검토합니다.",
+      "기둥 드로어에 강기둥-약보(ΣMnc ≥ 1.2ΣMnb, 18.4.3.2)와 접합부 깊이(18.5.2.3) 검토를 추가했습니다 — 모델 형상과 보 배근을 읽어 접합부별로 계산합니다 (근사값).",
+      "KDS/대만 예상 판정이 압축철근을 반영한 복철근 계산을 사용하고, 대만은 Vc 대체식(표22.5.5.1 (b)(c))과 크기효과 λs를 반영합니다.",
+      "대만 보 드로어에 정착·이음 길이(ℓd, B급 이음 ℓst, ℓdc, ℓdh, cm)를 표시합니다 — 台北市結構技師公會 標準圖 RC02 표와 같은 값입니다.",
+      "대만 모델은 재료 강도를 kgf/cm²로 입력·표시할 수 있습니다 (설계기준 패널의 '재료 강도 단위').",
+      "화면 하단에 테마 전환(흑·백·청)을 추가했습니다. 선택은 브라우저에 저장됩니다."
+    ],
+    "en": [
+      "Taiwan (TWN-USD112) beams now get detailing warnings — minimum flexural steel, minimum shear steel and maximum stirrup spacing (112 edition 9.6.1.2, 9.6.3.4, Table 9.7.6.2.2).",
+      "Choosing Taiwan special moment frame in the design code panel also checks the 18.3 beam rules (width, reinforcement-ratio cap, positive/negative moment ratio, continuous bars, end stirrup spacing).",
+      "The Taiwan estimated shear strength now caps stirrup yield at 4,200 kgf/cm² (420 MPa) per Table 20.2.2.4(a).",
+      "Taiwan models now start with f'c 28 MPa (≈280 kgf/cm²) / SD420 as the board material, and bar pick-lists show the # number too (e.g. D13 (#4)).",
+      "Choosing Taiwan special moment frame also checks columns (18.4: minimum size, 1–6 % steel, confinement tie spacing and Ash, hx) and wall webs (18.7.2: 0.25 % distributed steel, 450 mm spacing, two curtains).",
+      "The column drawer adds strong-column / weak-beam (ΣMnc ≥ 1.2ΣMnb, 18.4.3.2) and joint depth (18.5.2.3) — computed per joint from the model geometry and the beam bars (approximate).",
+      "KDS/Taiwan estimated verdicts now include compression steel (doubly reinforced), and Taiwan uses the alternative Vc equations (Table 22.5.5.1 (b)(c)) and the size effect λs.",
+      "The Taiwan beam drawer shows development / lap lengths (ℓd, class B ℓst, ℓdc, ℓdh, cm) — the same values as the 標準圖 RC02 tables.",
+      "Taiwan models can type and show material strengths in kgf/cm² (design code panel: material strength unit).",
+      "Added a theme switch (Dark / Light / Teal) to the footer; the choice is remembered in the browser."
+    ],
+    "zh-TW": [
+      "台灣規範（TWN-USD112）梁新增細部規定提示——最少受撓鋼筋、最少剪力鋼筋、箍筋最大間距（112年版 9.6.1.2、9.6.3.4、表9.7.6.2.2）。",
+      "在設計規範面板選擇台灣特殊抗彎矩構架後，同時檢核第18.3節梁的規定（梁寬、鋼筋比上限、正負彎矩比、連續鋼筋、端部箍筋間距）。",
+      "台灣規範的預估剪力強度依表20.2.2.4(a)將箍筋降伏強度限制為 4,200 kgf/cm²（420 MPa）。",
+      "台灣規範模型的看板預設材料改為 f'c 28 MPa（≈280 kgf/cm²）/ SD420，鋼筋下拉選單同時顯示 # 編號（如 D13 (#4)）。",
+      "選擇台灣特殊抗彎矩構架後，同時檢核柱（18.4：最小尺度、1～6% 鋼筋比、圍束區箍筋間距與 Ash、hx）與牆腹板（18.7.2：分布鋼筋比 0.25%、間距 450 mm、雙層）。",
+      "柱抽屜新增強柱弱梁（ΣMnc ≥ 1.2ΣMnb，18.4.3.2）與接頭深度（18.5.2.3）檢核——依模型幾何與梁配筋逐接頭計算（近似值）。",
+      "KDS/台灣的預估判定改為計入受壓鋼筋之複筋計算；台灣並採用 Vc 替代公式（表22.5.5.1 (b)(c)）與尺寸效應 λs。",
+      "台灣梁抽屜顯示伸展與搭接長度（ℓd、乙級搭接 ℓst、ℓdc、ℓdh，cm），數值與標準圖 RC02 表格一致。",
+      "台灣模型可用 kgf/cm² 輸入並顯示材料強度（設計規範面板「材料強度單位」）。",
+      "頁尾新增主題切換（黑·白·青），選擇會儲存在瀏覽器中。"
+    ],
+    "zh-CN": [
+      "台湾规范（TWN-USD112）梁新增构造规定提示——最小受弯钢筋、最小剪力钢筋、箍筋最大间距（112年版 9.6.1.2、9.6.3.4、表9.7.6.2.2）。",
+      "在设计规范面板选择台湾特殊抗弯矩框架后，同时检查 18.3 节梁的规定（梁宽、配筋率上限、正负弯矩比、连续钢筋、端部箍筋间距）。",
+      "台湾规范的预估抗剪强度按表20.2.2.4(a)将箍筋屈服强度限制为 4,200 kgf/cm²（420 MPa）。",
+      "台湾规范模型的板块默认材料改为 f'c 28 MPa（≈280 kgf/cm²）/ SD420，钢筋下拉列表同时显示 # 编号（如 D13 (#4)）。",
+      "选择台湾特殊抗弯矩框架后，同时检查柱（18.4：最小尺寸、1～6% 配筋率、约束区箍筋间距与 Ash、hx）和墙腹板（18.7.2：分布筋率 0.25%、间距 450 mm、双层）。",
+      "柱抽屉新增强柱弱梁（ΣMnc ≥ 1.2ΣMnb，18.4.3.2）与节点深度（18.5.2.3）检查——依模型几何与梁配筋逐节点计算（近似值）。",
+      "KDS/台湾的预估判定改为计入受压钢筋的双筋计算；台湾并采用 Vc 替代公式（表22.5.5.1 (b)(c)）与尺寸效应 λs。",
+      "台湾梁抽屉显示伸展与搭接长度（ℓd、乙级搭接 ℓst、ℓdc、ℓdh，cm），数值与标准图 RC02 表格一致。",
+      "台湾模型可用 kgf/cm² 输入并显示材料强度（设计规范面板“材料强度单位”）。",
+      "页脚新增主题切换（黑·白·青），选择会保存在浏览器中。"
+    ]
+  },
+  "v1_10_3": {
+    "ko": [
+      "재검토가 시간 초과로 끊겨도 \"실패\"로 표시하지 않고, Gen NX가 계속 검토 중임을 안내합니다.",
+      "저장 폴더 경로 복사 버튼을 추가하고, 출력 완료 안내를 간결하게 줄였습니다.",
+      "계산서 출력에서 부재별/단면별(벽은 벽 ID) 목록을 보고 항목을 직접 체크해 출력할 수 있습니다.",
+      "계산서 출력 목록에 판정(OK/NG, 최대 비율)을 함께 표시하고, 전체/OK/NG로 걸러 선택해 출력할 수 있습니다."
+    ],
+    "en": [
+      "A re-check that times out is no longer shown as a failure; the board now says Gen NX is still running it.",
+      "Added a copy-folder-path button to the report export result and shortened the saved message.",
+      "Report export now lists members / sections (wall IDs for walls) with checkboxes so you can pick exactly what to export.",
+      "The report export list now shows each item's verdict (OK/NG, max ratio) and can be filtered All / OK / NG before exporting."
+    ],
+    "zh-TW": [
+      "重新檢核逾時不再顯示為失敗，而是提示 Gen NX 仍在檢核中。",
+      "報告匯出結果新增「複製資料夾路徑」按鈕，並精簡儲存提示。",
+      "計算書匯出現可依構件/斷面（牆為牆 ID）列表勾選要匯出的項目。",
+      "計算書匯出清單現顯示各項判定（OK/NG、最大比值），並可依全部/OK/NG篩選後匯出。"
+    ],
+    "zh-CN": [
+      "重新验算超时不再显示为失败，而是提示 Gen NX 仍在验算中。",
+      "报告导出结果新增“复制文件夹路径”按钮，并精简了保存提示。",
+      "计算书导出现可按构件/截面（墙为墙 ID）列表勾选要导出的项目。",
+      "计算书导出列表现显示各项判定（OK/NG、最大比值），并可按全部/OK/NG筛选后导出。"
+    ]
+  },
+  "v1_10_2": {
+    "ko": [
+      "벽 단면도가 단부 철근을 실제 배치대로 그립니다 (개수는 한쪽 끝 기준, 2개씩 줄지어 배치).",
+      "벽 단부 철근 개수 입력란을 '개수 (한쪽 끝)'으로 바꿔, 양 끝 합계로 잘못 입력하지 않도록 했습니다.",
+      "층 전단강도 표: 읽은 뒤 배근 저장이나 해석 실행이 있으면 '다시 읽기' 안내를 표시하고, 배근 반영 안내는 GB 모델에만 표시합니다.",
+      "보 보드에 Gen NX에서 가새로 지정한 부재가 더 이상 보 단면으로 나오지 않습니다.",
+      "모델의 철근 규격 표기가 설계기준의 재료 DB와 달라도(예: KDS 모델에 d10 표기) 철근 지름을 찾아 배근 상세 검토·예상 판정이 0 mm²로 잘못 계산되지 않습니다."
+    ],
+    "en": [
+      "The wall section diagram now draws end bars as laid out in Gen NX (count per end, in rows of two).",
+      "The wall end-bar count field now reads 'Count (each end)' so it isn't entered as a two-end total.",
+      "Storey strength table: flags the values as outdated after a rebar save or analysis run, and the rebar note now shows on GB models only.",
+      "Members typed as braces in Gen NX no longer show up as beam sections on the beam board.",
+      "Bar diameters are now found even when the model's bar labels differ from the design code's material DB (e.g. d10 on a KDS model), so detailing checks and estimates no longer read 0 mm²."
+    ],
+    "zh-TW": [
+      "牆斷面圖依 Gen NX 實際配置繪製端部鋼筋（根數為每端，兩根一排）。",
+      "牆端部鋼筋根數輸入欄改為「根數（每端）」，避免以兩端合計輸入。",
+      "樓層受剪承載力表：讀取後若儲存配筋或執行分析，會提示重新讀取；配筋說明僅對 GB 模型顯示。",
+      "在 Gen NX 中指定為支撐的構件不再以梁斷面出現在梁看板中。",
+      "即使模型的鋼筋規格標記與設計規範的材料庫不同（如 KDS 模型使用 d10），也能辨識鋼筋直徑，構造檢核與估算不再以 0 mm² 計算。"
+    ],
+    "zh-CN": [
+      "墙截面图按 Gen NX 实际布置绘制端部钢筋（根数为每端，两根一排）。",
+      "墙端部钢筋根数输入框改为“根数（每端）”，避免按两端合计输入。",
+      "楼层受剪承载力表：读取后若保存配筋或运行分析，会提示重新读取；配筋说明仅对 GB 模型显示。",
+      "在 Gen NX 中指定为支撑的构件不再作为梁截面出现在梁看板中。",
+      "即使模型的钢筋规格标记与设计规范的材料库不同（如 KDS 模型使用 d10），也能识别钢筋直径，构造检查与估算不再按 0 mm² 计算。"
+    ]
+  },
+  "v1_10_1": {
+    "ko": [
+      "실측 결과를 안내에 반영했습니다: 벽 단부 철근 개수는 한쪽 끝 기준임을 확인했고, 층 전단강도는 배근을 반영하므로 배근 저장 후 해석을 실행하면 갱신됩니다."
+    ],
+    "en": [
+      "Notes updated from live checks: the wall end-bar count is confirmed per end, and the storey shear strength reflects the rebar — save it and run the analysis to refresh."
+    ],
+    "zh-TW": [
+      "依實測更新說明：已確認牆端部鋼筋根數為每端根數；樓層受剪承載力計入配筋，儲存配筋並執行分析後更新。"
+    ],
+    "zh-CN": [
+      "根据实测更新说明：已确认墙端部钢筋根数为每端根数；楼层受剪承载力计入配筋，保存配筋并运行分析后更新。"
+    ]
+  },
+  "v1_10_0": {
+    "ko": [
+      "GB 기둥 내진 검토가 모델 형상에서 모서리 기둥·최하층 기둥 하단(柱根)·전단경간비(λ)를 자동 판별해 해당 규정(角柱 최소 철근비, 전체 높이 가밀, 柱根 간격, λ ≤ 2 축압비·체적배근율)을 적용합니다. 판별은 상세 패널에서 직접 바꿀 수 있습니다.",
+      "GB 기둥: 접합부 핵심부 체적배근율(GB 50011 6.3.10)을 검토합니다.",
+      "GB 벽: 최하층 축압비로 구조/구속 경계요소를 판별하고 단부 철근·띠철근·경계요소 길이를 검토합니다(GB 50011 6.4.5).",
+      "프로젝트 리뷰 탭에 층간 전단강도비(楼层受剪承载力比)를 추가했습니다. Gen NX가 계산한 층별 전단강도를 위층과 비교해, GB 모델은 A급 80%·65%, B급 75% 기준으로 판정합니다."
+    ],
+    "en": [
+      "GB column seismic checks now detect corner columns, column bases (柱根) and the shear-span ratio λ from the model geometry and apply their rules (corner ρmin, full-height dense ties, base spacing, λ ≤ 2 axial limit and tie ratio). You can override the detection in the drawer.",
+      "GB columns: the joint core's volumetric tie ratio is checked (GB 50011 6.3.10).",
+      "GB walls: the bottom-storey axial ratio decides constructional vs confined boundary elements, and the end bars, ties and boundary length are checked (GB 50011 6.4.5).",
+      "The project tab adds the storey shear strength ratio (楼层受剪承载力比): Gen NX's storey shear strength against the storey above, judged for GB models at 80 %/65 % (class A) and 75 % (class B)."
+    ],
+    "zh-TW": [
+      "GB 柱耐震構造檢核會依模型幾何自動判別角柱、柱根和剪跨比 λ，並依相應規定檢核（角柱最小配筋率、全高加密、柱根箍筋間距、λ ≤ 2 的軸壓比和體積配箍率）。可在詳情面板中修改判別結果。",
+      "GB 柱：新增節點核心區體積配箍率檢核（GB 50011 6.3.10）。",
+      "GB 牆：依底層牆肢軸壓比判別構造/約束邊緣構件，並檢核端部縱筋、箍筋和邊緣構件長度（GB 50011 6.4.5）。",
+      "專案總覽新增樓層受剪承載力比：讀取 Gen NX 計算的各樓層受剪承載力並與上一層比較，GB 模型依 A級 80%/65%、B級 75% 判定。"
+    ],
+    "zh-CN": [
+      "GB 柱抗震构造验算会根据模型几何自动判别角柱、柱根和剪跨比 λ，并按相应规定验算（角柱最小配筋率、全高加密、柱根箍筋间距、λ ≤ 2 的轴压比和体积配箍率）。可在详情面板中修改判别结果。",
+      "GB 柱：新增节点核芯区体积配箍率验算（GB 50011 6.3.10）。",
+      "GB 墙：按底层墙肢轴压比判别构造/约束边缘构件，并验算端部纵筋、箍筋和边缘构件长度（GB 50011 6.4.5）。",
+      "项目概览新增楼层受剪承载力比：读取 Gen NX 计算的各楼层受剪承载力并与上一层比较，GB 模型按 A级 80%/65%、B级 75% 判定。"
+    ]
+  },
+  "v1_9_0": {
+    "ko": [
+      "GB 모델: 보 상세 패널에 균열폭 검토(GB 50010 7.1.2)를 추가했습니다. Gen NX의 SERVICE 조합(준영구)을 골라 I단·중앙·J단의 최대 균열폭을 한계(0.2/0.3/0.4 mm)와 비교합니다.",
+      "GB 모델: 기둥·벽 보드에도 평법(平法) 표기를 추가했습니다(기둥 12C20 C10@100/200, 벽 Q(2排) 200 수평·수직 분포근). 재검토 후 표시됩니다.",
+      "하중조합이 없어 설계검토가 실패하면, Gen NX에서 하중조합을 자동 생성하는 방법을 안내합니다.",
+      "벽 내진 검토에서 Gen NX가 수평 분포근 철근비를 0으로 보낼 때 잘못 경고하던 문제를 고쳤고, 축압비 열 제목이 깨져 보이던 것을 고쳤습니다."
+    ],
+    "en": [
+      "GB models: the beam drawer adds a crack-width check (GB 50010 7.1.2). Pick Gen NX's SERVICE (quasi-permanent) combination to compare the max crack width at I / mid / J with the limit (0.2/0.3/0.4 mm).",
+      "GB models: the column and wall boards now show 平法 notation too (columns 12C20 C10@100/200, walls Q(2排) 200 with distribution bars), after a re-check.",
+      "When a design check fails because the model has no load combinations, the board now explains how to generate them in Gen NX.",
+      "Fixed a false wall warning when Gen NX reports the horizontal distribution ratio as 0, and the garbled axial-ratio column header."
+    ],
+    "zh-TW": [
+      "GB 模型：梁詳情面板新增裂縫寬度檢核（GB 50010 7.1.2）。選擇 Gen NX 的 SERVICE（準永久）組合，將 I 端、跨中、J 端的最大裂縫寬度與限值（0.2/0.3/0.4 mm）比較。",
+      "GB 模型：柱、牆列表也顯示平法註寫（柱 12C20 C10@100/200，牆 Q(2排) 200 及水平/豎向分布筋），重新檢核後顯示。",
+      "因模型沒有載重組合而導致設計檢核失敗時，會提示如何在 Gen NX 中自動產生載重組合。",
+      "修正了 Gen NX 將牆水平分布鋼筋配筋率回傳為 0 時的錯誤警告，以及軸壓比欄標題顯示異常的問題。"
+    ],
+    "zh-CN": [
+      "GB 模型：梁详情面板新增裂缝宽度验算（GB 50010 7.1.2）。选择 Gen NX 的 SERVICE（准永久）组合，将 I 端、跨中、J 端的最大裂缝宽度与限值（0.2/0.3/0.4 mm）比较。",
+      "GB 模型：柱、墙列表也显示平法注写（柱 12C20 C10@100/200，墙 Q(2排) 200 及水平/竖向分布筋），重新验算后显示。",
+      "因模型没有荷载组合而导致设计验算失败时，会提示如何在 Gen NX 中自动生成荷载组合。",
+      "修复了 Gen NX 将墙水平分布钢筋配筋率返回为 0 时的错误警告，以及轴压比列标题显示异常的问题。"
+    ]
+  },
+  "v1_8_0": {
+    "ko": [
+      "GB 모델: 설계기준 패널에서 내진등급(1~4급)과 구조형식을 고르면 보 배근 상세 검토에 GB 55008·GB 50011 내진 구조 규정(단부 가밀구간, 지점 최소 철근비, x/h0, 관통근 등)이 추가됩니다.",
+      "GB 모델: 기둥·벽 보드에 축압비(μN / 한계) 열과 내진 구조 경고(최소 철근비, 가밀구간 띠철근, 체적배근율, 벽 분포근)가 추가됩니다. Gen NX 재검토 후 표시됩니다.",
+      "탭 아이콘(파비콘)이 일부 브라우저에서 지구 모양으로 보이던 문제를 고쳤습니다."
+    ],
+    "en": [
+      "GB models: pick a seismic grade (1–4) and structure type in the design-code panel to add GB 55008 / GB 50011 seismic rules to the beam detailing check (end dense zone, support ρmin, x/h0, full-length bars…).",
+      "GB models: the column and wall boards gain an axial-ratio column (μN / limit) and seismic detailing warnings (min ρ, dense-zone ties, volumetric tie ratio, wall distribution bars), shown after a Gen NX re-check.",
+      "Fixed the tab icon (favicon) showing as a globe in some browsers."
+    ],
+    "zh-TW": [
+      "GB 模型：在設計規範面板選擇耐震等級（一~四級）和結構類型後，梁配筋構造檢核將加入 GB 55008 / GB 50011 耐震構造規定（梁端加密區、支座最小配筋率、x/h0、通長筋等）。",
+      "GB 模型：柱、牆列表新增軸壓比（μN / 限值）欄和耐震構造警告（最小配筋率、加密區箍筋、體積配箍率、牆分布鋼筋），在 Gen NX 重新檢核後顯示。",
+      "修正了部分瀏覽器中分頁圖示（favicon）顯示為地球的問題。"
+    ],
+    "zh-CN": [
+      "GB 模型：在设计规范面板选择抗震等级（一~四级）和结构类型后，梁配筋构造验算将加入 GB 55008 / GB 50011 抗震构造规定（梁端加密区、支座最小配筋率、x/h0、通长筋等）。",
+      "GB 模型：柱、墙列表新增轴压比（μN / 限值）列和抗震构造警告（最小配筋率、加密区箍筋、体积配箍率、墙分布钢筋），在 Gen NX 重新验算后显示。",
+      "修复了部分浏览器中标签页图标（favicon）显示为地球的问题。"
+    ]
+  },
+  "v1_7_0": {
+    "ko": [
+      "GB 모델: 보 보드에 평법(平法, 22G101-1) 표기 추가 — 표의 \"평법\" 열과 상세 서랍의 집중 표기(集中标注)·원위치 표기(原位标注), 등급 기호 A/B/C/D는 fy/fyt 기준",
+      "GB 모델: 보 배근 구조 규정 경고 추가 — 최소 철근비(GB 55008 표 4.4.6), 스터럽 간격(GB 50010 표 9.2.9), 스터럽비 0.24ft/fyv, 주근·스터럽 최소 직경 (참고용, OK/NG에는 미반영)",
+      "KDS·GB 최소 휨철근 경고를 인장측(단부 상부근, 중앙 하부근)에만 적용 — 연속근·조립근에 잘못 뜨던 경고 제거"
+    ],
+    "en": [
+      "GB models: the beam board shows 平法 (22G101-1) notation — a 平法 column in the table, and centralized (集中标注) / in-situ (原位标注) notation in the detail drawer, with A/B/C/D grade letters from fy/fyt",
+      "GB models: beam detailing warnings — minimum steel ratio (GB 55008 Table 4.4.6), stirrup spacing (GB 50010 Table 9.2.9), stirrup ratio 0.24ft/fyv, and minimum bar/stirrup diameters; for reference, not counted in OK/NG",
+      "KDS and GB minimum-flexural-steel warnings now look only at the tension side (top bars at the supports, bottom bars at mid-span), so through/架立 bars no longer raise false warnings"
+    ],
+    "zh-TW": [
+      "GB 模型：梁看板新增平法（22G101-1）標註——表格中的「平法」欄，以及詳細抽屜中的集中標註、原位標註；鋼筋等級符號 A/B/C/D 依 fy/fyt",
+      "GB 模型：新增梁配筋構造警告——最小配筋率（GB 55008 表 4.4.6）、箍筋間距（GB 50010 表 9.2.9）、配箍率 0.24ft/fyv、縱筋與箍筋最小直徑（僅供參考，不計入 OK/NG）",
+      "KDS 與 GB 最小受彎配筋警告僅針對受拉側（支座上部、跨中下部），通長筋/架立筋不再誤報"
+    ],
+    "zh-CN": [
+      "GB 模型：梁看板新增平法（22G101-1）标注——表格中的「平法」列，以及详细抽屉中的集中标注、原位标注；钢筋等级符号 A/B/C/D 依 fy/fyt",
+      "GB 模型：新增梁配筋构造警告——最小配筋率（GB 55008 表 4.4.6）、箍筋间距（GB 50010 表 9.2.9）、配箍率 0.24ft/fyv、纵筋与箍筋最小直径（仅供参考，不计入 OK/NG）",
+      "KDS 与 GB 最小受弯配筋警告仅针对受拉侧（支座上部、跨中下部），通长筋/架立筋不再误报"
+    ]
+  },
+  "v1_6_6": {
+    "ko": [
+      "배근이 없던 기둥·가새 단면이나 벽에 처음 저장할 때 Gen NX가 \"Wrong Field\"/\"Unknown Error\"로 거부하던 문제 수정 — 새 행의 주근 열 수 기본값 2, 벽 피복 기본값 40 mm (모든 설계기준 공통)",
+      "기둥·가새 주근 열 수가 2 미만이거나 벽 피복이 비어 있으면 저장 전에 알기 쉬운 안내로 막음 (Gen NX의 알 수 없는 오류 대신)"
+    ],
+    "en": [
+      "Fixed: the first rebar save on a column/brace section or wall that had no rebar yet failed with Gen NX's \"Wrong Field\" / \"Unknown Error\" — new rows now default to 2 main-bar rows and 40 mm wall covers (all design codes)",
+      "Column/brace main-bar rows below 2 and walls without covers are now caught before saving, with a clear message instead of Gen NX's opaque error"
+    ],
+    "zh-TW": [
+      "修正：對尚無配筋的柱/支撐斷面或牆首次儲存時，Gen NX 以 \"Wrong Field\" / \"Unknown Error\" 拒絕的問題——新列主筋排數預設 2、牆保護層預設 40 mm（適用於所有設計規範）",
+      "柱/支撐主筋排數小於 2 或牆保護層為空時，儲存前即給出明確提示，不再顯示 Gen NX 的不明錯誤"
+    ],
+    "zh-CN": [
+      "修复：对尚无配筋的柱/支撑截面或墙首次保存时，Gen NX 以 \"Wrong Field\" / \"Unknown Error\" 拒绝的问题——新行主筋排数默认 2、墙保护层默认 40 mm（适用于所有设计规范）",
+      "柱/支撑主筋排数小于 2 或墙保护层为空时，保存前即给出明确提示，不再显示 Gen NX 的不明错误"
+    ]
+  },
+  "v1_6_5": {
+    "ko": [
+      "브라우저 탭 아이콘 추가 — 기본 지구 모양 대신 RC 보 단면(스터럽·주근) 아이콘",
+      "좌우 서랍 열림·닫힘 속도를 story 앱과 같은 0.3초로 조정 (0.8초는 너무 느림)"
+    ],
+    "en": [
+      "New browser-tab icon: an RC beam section (stirrup and main bars) instead of the default globe",
+      "Side drawers now open and close at the same quick 0.3 s pace as the story app"
+    ],
+    "zh-TW": [
+      "新增瀏覽器分頁圖示——以 RC 梁斷面（箍筋與主筋）取代預設地球圖示",
+      "左右抽屜開合速度調整為與 story 應用程式相同的 0.3 秒（0.8 秒過慢）"
+    ],
+    "zh-CN": [
+      "新增浏览器标签页图标——以 RC 梁截面（箍筋与主筋）取代默认地球图标",
+      "左右抽屉开合速度调整为与 story 应用相同的 0.3 秒（0.8 秒过慢）"
+    ]
+  },
+  "v1_6_4": {
+    "ko": [
+      "Windows \"애니메이션 효과\"가 꺼진 PC에서 좌우 서랍이 애니메이션 없이 즉시 튀어나오던 문제 수정 — 이제 항상 미끄러지듯 열리고, 뒤 화면은 살짝 흐려짐"
+    ],
+    "en": [
+      "Fixed: side drawers popped open instantly on PCs with Windows \"Animation effects\" turned off — they now always slide, with a soft blur behind"
+    ],
+    "zh-TW": [
+      "修正：在關閉 Windows「動畫效果」的電腦上，左右抽屜會無動畫地瞬間彈出——現在一律平順滑入，背景輕微模糊"
+    ],
+    "zh-CN": [
+      "修复：在关闭 Windows「动画效果」的电脑上，左右抽屉会无动画地瞬间弹出——现在始终平滑滑入，背景轻微模糊"
+    ]
+  },
+  "v1_6_3": {
+    "ko": [
+      "좌우 서랍이 열릴 때 \"훅\" 튀어나오지 않고 부드럽게 출발해 미끄러지듯 열리도록 개선"
+    ],
+    "en": [
+      "Side drawers no longer snap out when opening — they now start gently and glide in"
+    ],
+    "zh-TW": [
+      "左右抽屜開啟時不再突然彈出，改為平緩起步、順滑滑入"
+    ],
+    "zh-CN": [
+      "左右抽屉打开时不再突然弹出，改为平缓起步、顺滑滑入"
+    ]
+  },
+  "v1_6_2": {
+    "ko": [
+      "좌우 서랍(사용 설명서·API 설정·피드백·계산서 출력)이 0.8초에 걸쳐 열리고 닫히도록 속도 조정"
+    ],
+    "en": [
+      "Side drawers (guide, settings, feedback, report) now open and close over 0.8 s for a calmer motion"
+    ],
+    "zh-TW": [
+      "左右抽屜（使用說明、連線設定、回饋、匯出計算書）的開合時間調整為 0.8 秒，動作更平穩"
+    ],
+    "zh-CN": [
+      "左右抽屉（使用说明、连接设置、反馈、导出计算书）的开合时间调整为 0.8 秒，动作更平稳"
+    ]
+  },
+  "v1_6_1": {
+    "ko": [
+      "푸터에 앱 버전 표시 — 버전을 누르면 이 업데이트 내역이 바로 열림",
+      "업데이트 내역을 버전별로 관리 — 버전이 올라갈 때마다 릴리즈 노트를 함께 기록",
+      "사용 설명서 정비 — \"계산서 출력\" 단계 추가, 보 \"예상\" 판정과 KDS 배근 상세 경고 설명 갱신, Gen NX 검토 단계에 GB 모델 반영"
+    ],
+    "en": [
+      "The footer now shows the app version — click it to open these release notes",
+      "Release notes are now kept per version: every version bump ships with its notes",
+      "User guide refreshed: new \"Export report\" step, updated beam \"Estimate\" verdict and KDS detailing warnings, GB models in the Gen NX check step"
+    ],
+    "zh-TW": [
+      "頁尾顯示應用程式版本——點擊版本即可開啟本更新日誌",
+      "更新日誌依版本管理——每次版本升級都會同時記錄更新說明",
+      "使用說明更新——新增「匯出計算書」步驟，更新梁「估算」判定與 KDS 配筋構造警告的說明，Gen NX 檢核步驟加入 GB 模型"
+    ],
+    "zh-CN": [
+      "页脚显示应用版本——点击版本即可打开本更新日志",
+      "更新日志按版本管理——每次版本升级都会同时记录更新说明",
+      "使用说明更新——新增「导出计算书」步骤，更新梁「估算」判定与 KDS 配筋构造警告的说明，Gen NX 验算步骤加入 GB 模型"
+    ]
+  },
+  "d261012": {
+    "ko": [
+      "중국 GB/T 50010-2010 모델 지원 — Gen NX의 소문자 \"d\" 철근 규격, 브라우저 GB 보 수식, 보드에서 Gen NX GB 검토 결과 읽기",
+      "보에 Gen NX 판정이 표시되지 않던 문제 수정 (판정 열을 Gen NX에 요청하지 않고 있었음 — KDS 모델 포함)",
+      "모든 보드에 \"계산서 출력\" 버튼 추가 — Gen NX 공식 검토 계산서(그래픽/상세/요약, 부재별·단면별) 저장",
+      "KDS 보 배근 상세 경고 추가 — 스터럽 간격, 최소 전단철근량, 1.2Mcr을 행의 ⚠와 상세 서랍 목록으로 표시",
+      "EN/BS 철근 목록을 Gen NX의 \"P\" 규격 표기로 변경",
+      "좌우 서랍이 더 자연스럽게 열리고 닫히도록 개선, Esc로 닫기 지원"
+    ],
+    "en": [
+      "China GB/T 50010-2010 models supported — Gen NX's lowercase \"d\" bar labels, an in-browser GB beam formula, and Gen NX's GB check results on the board",
+      "Fixed: beams never showed the Gen NX verdict (the verdict columns were not requested from Gen NX) — KDS models included",
+      "New \"Export report\" button on every board — saves Gen NX's own check report (Graphic / Detail / Summary, by member or section)",
+      "KDS beam detailing warnings: stirrup spacing, minimum shear steel and 1.2Mcr, shown as ⚠ on the row and listed in the detail drawer",
+      "EN/BS rebar lists now use Gen NX's \"P\" bar labels",
+      "Side drawers open and close more smoothly, and Esc closes them"
+    ],
+    "zh-TW": [
+      "支援中國 GB/T 50010-2010 模型——Gen NX 小寫「d」鋼筋規格、瀏覽器內 GB 梁公式，並可於看板讀取 Gen NX 的 GB 檢核結果",
+      "修正梁始終不顯示 Gen NX 判定的問題（先前未向 Gen NX 請求判定欄位——KDS 模型同樣受影響）",
+      "所有看板新增「匯出計算書」按鈕——儲存 Gen NX 自身的檢核計算書（圖形/詳細/摘要，依構件或斷面）",
+      "新增 KDS 梁配筋構造警告——箍筋間距、最小剪力鋼筋量、1.2Mcr，以列內 ⚠ 與詳細抽屜清單顯示",
+      "EN/BS 鋼筋清單改用 Gen NX 的「P」規格標示",
+      "左右抽屜開合更自然，並支援 Esc 關閉"
+    ],
+    "zh-CN": [
+      "支持中国 GB/T 50010-2010 模型——Gen NX 小写「d」钢筋规格、浏览器内 GB 梁公式，并可在看板读取 Gen NX 的 GB 验算结果",
+      "修复梁始终不显示 Gen NX 判定的问题（此前未向 Gen NX 请求判定列——KDS 模型同样受影响）",
+      "所有看板新增「导出计算书」按钮——保存 Gen NX 自身的验算计算书（图形/详细/摘要，按构件或截面）",
+      "新增 KDS 梁配筋构造警告——箍筋间距、最小配箍量、1.2Mcr，以行内 ⚠ 和详细抽屉列表显示",
+      "EN/BS 钢筋列表改用 Gen NX 的「P」规格标记",
+      "左右抽屉开合更自然，并支持 Esc 关闭"
+    ]
+  },
+  "d260731": {
+    "ko": [
+      "벽체 보드가 이제 REBW 기록이 있는 벽만이 아니라 모델의 실제 벽 전부를 불러옴 — 철근을 한 번도 넣지 않은 모델에서 목록이 항상 비었던 문제 수정",
+      "벽체 보드에 Wall Mark / Wall ID / Thickness 표시 기준 추가 — 한 Wall Mark로 묶인 여러 Wall ID를 한 번에 저장 (한국 아파트 실무 관행 반영)",
+      "구간(Sub Wall ID) 목록을 드롭다운 대신 한눈에 훑어보는 목록으로 변경, 층 범위 입력을 모델의 실제 층 이름 드롭다운으로 바꿔 \"Wrong Field\" 저장 실패 수정",
+      "프로젝트 리뷰에 \"두께(Thickness)\" 항목 추가 — 벽/판 요소의 실제 두께 데이터를 확인 가능"
+    ],
+    "en": [
+      "Wall board now lists every real wall in the model, not just ones with an existing REBW record — fixes the board always coming up empty on a model where wall rebar was never assigned",
+      "Wall board gained a Wall Mark / Wall ID / Thickness grouping toggle — saving one row applies to every Wall ID sharing a Wall Mark at once (matches Korean apartment practice)",
+      "Segment (Sub Wall ID) list replaces the dropdown with a scannable list, and the story-range fields are now a dropdown of the model's real story names, fixing a \"Wrong Field\" save failure",
+      "Project Review gained a \"Thickness\" section, showing the real thickness of wall/plate elements"
+    ],
+    "zh-TW": [
+      "牆看板現在會列出模型中所有真實的牆，而不僅是已有 REBW 紀錄的牆——修正了從未指定牆配筋的模型中列表始終為空的問題",
+      "牆看板新增 Wall Mark / Wall ID / 厚度分組方式——儲存一列即可同時套用到共享同一 Wall Mark 的所有 Wall ID（貼合韓國公寓實務做法）",
+      "區段（Sub Wall ID）列表改為一目了然的清單而非下拉選單，樓層範圍欄位改為模型真實樓層名稱的下拉選單，修正了 \"Wrong Field\" 儲存失敗問題",
+      "專案總覽新增「厚度（Thickness）」欄目，顯示牆/板元件的實際厚度資料"
+    ],
+    "zh-CN": [
+      "墙看板现在会列出模型中所有真实的墙，而不仅是已有 REBW 记录的墙——修复了从未指定墙配筋的模型中列表始终为空的问题",
+      "墙看板新增 Wall Mark / Wall ID / 厚度分组方式——保存一行即可同时套用到共享同一 Wall Mark 的所有 Wall ID（贴合韩国公寓实务做法）",
+      "区段（Sub Wall ID）列表改为一目了然的清单而非下拉选单，楼层范围栏位改为模型真实楼层名称的下拉选单，修复了 \"Wrong Field\" 保存失败问题",
+      "项目总览新增\"厚度（Thickness）\"栏目，显示墙/板单元的实际厚度数据"
+    ]
+  },
+  "d260727": {
+    "ko": [
+      "모든 부재 탭의 빈 화면 개선 — 단면 스케치와 함께 무엇이 없는지 안내하고, 그 자리에서 바로 불러오기 또는 API 설정으로 이동",
+      "사용 설명서·API 설정 드로어가 화면 가장자리에서 부드럽게 밀려 나오도록 변경",
+      "프로젝트 리뷰의 \"3D 형상 불러오기\"를 \"모델 정보 읽기\"와 같은 카드·버튼 형태로 통일",
+      "중국어(간체·번체) 구조 용어 정비 — Gen NX 중국어 리소스와 GB·대만 규범 용어에 맞춰 단면/검토/가새 등 표기 통일"
+    ],
+    "en": [
+      "Every member tab's empty board now shows a section sketch with what is missing, and loads — or opens API settings — right from there",
+      "The guide and API settings drawers slide in from the screen edge instead of appearing instantly",
+      "Project Review's “Load 3D shape” now uses the same card and primary button as “Read model info”",
+      "Chinese (Simplified/Traditional) structural terminology reworked against Gen NX’s own Chinese resources and the GB / Taiwan code glossaries"
+    ],
+    "zh-TW": [
+      "改善所有構件分頁的空白看板——顯示斷面示意圖與缺少的內容，並可直接於該處載入或開啟 API 設定",
+      "使用說明與 API 設定抽屜改為從畫面邊緣平滑滑出",
+      "專案概覽的「載入 3D 形狀」改為與「讀取模型資訊」相同的卡片與主要按鈕樣式",
+      "重新校訂簡體/繁體中文結構術語——依據 Gen NX 中文資源及 GB／台灣規範術語，統一斷面、檢核、支撐等表述"
+    ],
+    "zh-CN": [
+      "改进所有构件标签页的空白看板——显示截面示意图与缺少的内容，并可直接在该处载入或打开 API 设置",
+      "使用说明与 API 设置抽屉改为从屏幕边缘平滑滑出",
+      "项目概览的「载入 3D 形状」改为与「读取模型信息」相同的卡片与主按钮样式",
+      "重新校订简体/繁体中文结构术语——依据 Gen NX 中文资源及 GB／台湾规范术语，统一截面、验算、支撑等表述"
+    ]
+  },
+  "d260725": {
+    "ko": [
+      "모든 부재 탭(보/기둥/벽/가새)을 단면별 보드로 개편 — 단면당 1행, 요약 스트립, 검색/정렬, 상세 편집 드로어",
+      "보 OK/NG를 Gen NX 자체 설계검토(BC-ANAL + BC-TABLE)로 읽도록 변경, 브라우저 내부 수식은 폴백/미리보기로 유지",
+      "기둥·벽에 Gen NX 설계검토 기반 실시간 OK/NG 판정 추가 — \"Gen NX 재검토\" 버튼과 단면별/벽별 재검토 지원",
+      "탭 바에 \"전체 불러오기\" 버튼 추가 — 모든 부재 탭과 프로젝트 요약·3D를 한 번에 로드",
+      "모든 보드를 mm 단위로 일관되게 통일",
+      "가새에도 동일한 Gen NX 실시간 판정 추가 (BRC-ANAL + BRC-TABLE) — 이제 보·기둥·벽·가새 네 부재 모두 지원",
+      "판정 규칙 수정 — Gen NX는 불합격을 \"NG\"가 아니라 지배 모드 코드(\"PM-\", \"V-\" 등)로 표시하므로, NG인 단면이 OK로 보이던 문제를 바로잡았습니다"
+    ],
+    "en": [
+      "All member tabs (Beam/Column/Wall/Brace) redesigned as section boards — one row per section, a summary strip, search/sort, and a detail editor drawer",
+      "Beam OK/NG now reads Gen NX's own design check (BC-ANAL + BC-TABLE), with the in-browser formula kept as a fallback/preview",
+      "Column and wall now show a live OK/NG verdict from Gen NX's design check, with a \"Re-check in Gen NX\" button plus per-section / per-wall recheck",
+      "Added a \"Load all\" button on the tab bar that loads every member tab plus the project summary and 3D view at once",
+      "Every board now works in millimetres end-to-end",
+      "Brace now carries the same live Gen NX verdict (BRC-ANAL + BRC-TABLE) — all four member types (beam/column/wall/brace) are covered",
+      "Fixed the verdict rule: Gen NX reports a failure as the governing mode code (\"PM-\", \"V-\", …) rather than a literal \"NG\", so some failing sections had been shown as passing"
+    ],
+    "zh-TW": [
+      "所有構件分頁（梁/柱/牆/支撐）改版為斷面看板——每列一個斷面、摘要列、搜尋/排序及詳情編輯抽屜",
+      "梁 OK/NG 改為讀取 Gen NX 自身設計檢核（BC-ANAL + BC-TABLE），瀏覽器內公式保留為回退/預覽",
+      "柱與牆新增基於 Gen NX 設計檢核的即時 OK/NG 判定——含「Gen NX 重新檢核」按鈕及依斷面/依牆重新檢核",
+      "分頁列新增「全部載入」按鈕，一鍵載入所有構件分頁以及專案摘要與 3D 檢視",
+      "所有看板統一為毫米（mm）單位",
+      "支撐亦新增相同的 Gen NX 即時判定（BRC-ANAL + BRC-TABLE）——梁/柱/牆/支撐四類構件現已全部支援",
+      "修正判定規則——Gen NX 以控制模式代碼（「PM-」「V-」等）而非「NG」表示不滿足，先前部分不滿足的斷面會被顯示為滿足"
+    ],
+    "zh-CN": [
+      "所有构件标签页（梁/柱/墙/支撑）改版为截面看板——每行一个截面、摘要条、搜索/排序及详情编辑抽屉",
+      "梁 OK/NG 改为读取 Gen NX 自身设计验算（BC-ANAL + BC-TABLE），浏览器内公式保留为回退/预览",
+      "柱与墙新增基于 Gen NX 设计验算的即时 OK/NG 判定——含「Gen NX 重新验算」按钮及按截面/按墙重新验算",
+      "标签栏新增「全部载入」按钮，一键载入所有构件标签页以及项目摘要与 3D 视图",
+      "所有看板统一为毫米（mm）单位",
+      "支撑也新增相同的 Gen NX 实时判定（BRC-ANAL + BRC-TABLE）——梁/柱/墙/支撑四类构件现已全部支持",
+      "修正判定规则——Gen NX 以控制模式代码（「PM-」「V-」等）而非「NG」表示不满足，此前部分不满足的截面会被显示为满足"
+    ]
+  },
+  "d260723": {
+    "ko": [
+      "배근 입력란에 철근 규격 빠른 선택 드롭다운 추가 (D/#/Ø/M 표기 지원)",
+      "설계기준과 철근 재료규격을 독립적으로 선택할 수 있도록 개선, 실제 Gen NX 데이터로 검증된 규격에 배지 표시",
+      "API 연결 설정을 \"API 설정\" 버튼과 상태 표시로 재정비",
+      "3D 형상 뷰를 React Three Fiber 기반으로 전면 재구축 (벽체 미표시 문제 수정, 절점은 클릭 시에만 표시)",
+      "기존 부재 목록 드롭다운에 단면번호와 함께 단면 이름을 표시",
+      "피복두께 입력란에 모델에서 실제로 사용 중인 길이단위를 표시",
+      "보 탭에 φMn/φVn 즉시 계산 설계 검토 패널 추가 (KDS 41 20:2022, TWN-USD112)"
+    ],
+    "en": [
+      "Added a quick-pick rebar size dropdown to every bar-name field (supports D/#/Ø/M notations)",
+      "Design code and rebar material standard can now be selected independently, with a verified badge on standards checked against real Gen NX data",
+      "Reworked the connection settings into an \"API Settings\" button with a status indicator",
+      "Rebuilt the 3D geometry view on React Three Fiber (fixed walls not rendering, nodes now hidden by default and shown on click)",
+      "The existing-member dropdown now shows each section's name alongside its number",
+      "Cover-thickness fields now show the model's actual length unit",
+      "Added an instant phiMn/phiVn design-check panel to the Beam tab (KDS 41 20:2022, TWN-USD112)"
+    ],
+    "zh-TW": [
+      "在所有鋼筋規格輸入欄新增快速選擇下拉選單（支援 D/#/Ø/M 標記）",
+      "設計規範與鋼筋材料規格現在可以獨立選擇，並為已用實際 Gen NX 資料驗證的規格標示徽章",
+      "將連線設定改為「API 設定」按鈕並顯示連線狀態",
+      "將 3D 形狀檢視全面重構為 React Three Fiber（修正牆不顯示的問題，節點預設隱藏，點擊後顯示）",
+      "既有構件下拉選單現在會在編號旁顯示斷面名稱",
+      "保護層厚度輸入欄現在會顯示模型實際使用的長度單位",
+      "於梁分頁新增 φMn/φVn 即時設計檢核面板（KDS 41 20:2022、TWN-USD112）"
+    ],
+    "zh-CN": [
+      "在所有钢筋规格输入栏新增快速选择下拉菜单（支持 D/#/Ø/M 标记）",
+      "设计规范与钢筋材料规格现在可以独立选择，并为已用实际 Gen NX 数据验证的规格标注徽章",
+      "将连接设置改为「API 设置」按钮并显示连接状态",
+      "将 3D 形状视图全面重构为 React Three Fiber（修复墙不显示的问题，节点默认隐藏，点击后显示）",
+      "已有构件下拉菜单现在会在编号旁显示截面名称",
+      "保护层厚度输入栏现在会显示模型实际使用的长度单位",
+      "在梁标签页新增 φMn/φVn 即时设计验算面板（KDS 41 20:2022、TWN-USD112）"
+    ]
+  },
+  "d260722": {
+    "ko": [
+      "BEAM 배근 저장을 실제 Gen NX API의 write 필드 형식에 맞게 수정 (라이브 모델로 검증)",
+      "전체 앱을 TypeScript + Vite + React로 재구축",
+      "개발자 byline 옆에 기획자 크레딧 추가",
+      "Base URL이 선택된 제품에 맞는 주소로 기본값 채워짐",
+      "프로젝트 리뷰 탭 추가: 모델 요약(요소/단면/재료/하중조합/경계조건) + 3D 형상 뷰",
+      "코드표에 12개국 37개 설계기준과 연결된 철근 재료규격 데이터 채움"
+    ],
+    "en": [
+      "Fixed BEAM rebar saving to match the real Gen NX API's write field format (verified against a live model)",
+      "Rebuilt the entire app in TypeScript + Vite + React",
+      "Added a planner credit next to the developer byline",
+      "Base URL now defaults to the correct address for the selected product",
+      "Added a Project Review tab: model summary (elements/sections/materials/load combinations/boundary conditions) plus a 3D geometry view",
+      "Populated the code reference table with 37 design codes across 12 countries and their linked rebar material standards"
+    ],
+    "zh-TW": [
+      "修正 BEAM 配筋儲存，使其符合 Gen NX API 實際的寫入欄位格式（已用實際模型驗證）",
+      "將整個應用程式重構為 TypeScript + Vite + React",
+      "在開發者署名旁新增策劃署名",
+      "Base URL 現在會自動填入與所選產品相符的預設地址",
+      "新增專案概覽分頁：模型摘要（單元/斷面/材料/載重組合/邊界條件）以及 3D 形狀檢視",
+      "為規範代碼對照表填入 12 個國家/地區共 37 項設計規範及其對應的鋼筋材料規格資料"
+    ],
+    "zh-CN": [
+      "修正 BEAM 配筋保存，使其符合 Gen NX API 实际的写入字段格式（已用实际模型验证）",
+      "将整个应用重构为 TypeScript + Vite + React",
+      "在开发者署名旁新增策划署名",
+      "Base URL 现在会自动填入与所选产品匹配的默认地址",
+      "新增项目概览标签页：模型摘要（单元/截面/材料/荷载组合/边界条件）以及 3D 形状视图",
+      "为规范代码对照表填充了 12 个国家/地区共 37 项设计规范及其对应的钢筋材料规格数据"
+    ]
+  },
+  "d260716": {
+    "ko": [
+      "MIDAS Gen NX 배근수정 UI 최초 구현 (보/기둥/벽체/가새)",
+      "서버리스 API 함수를 사용하는 Vercel 배포형 앱으로 재구성",
+      "다국어 UI 지원 추가 (영어/한국어/중국어 간체/중국어 번체)",
+      "IP 기반 자동 언어 감지 및 개발자 byline 추가"
+    ],
+    "en": [
+      "Initial MIDAS Gen NX rebar-editing UI (Beam/Column/Wall/Brace)",
+      "Reworked into a Vercel-deployable app with serverless API functions",
+      "Added multilingual UI support (English/Korean/Simplified Chinese/Traditional Chinese)",
+      "Added IP-based automatic language detection and a developer byline"
+    ],
+    "zh-TW": [
+      "首次實作 MIDAS Gen NX 配筋編輯介面（梁/柱/牆/支撐）",
+      "重構為使用無伺服器 API 函式的 Vercel 可部署應用程式",
+      "新增多語言介面支援（英語/韓語/簡體中文/繁體中文）",
+      "新增基於 IP 的自動語言偵測以及開發者署名"
+    ],
+    "zh-CN": [
+      "首次实现 MIDAS Gen NX 配筋编辑界面（梁/柱/墙/支撑）",
+      "重构为使用无服务器 API 函数的 Vercel 可部署应用",
+      "新增多语言界面支持（英语/韩语/简体中文/繁体中文）",
+      "新增基于 IP 的自动语言检测以及开发者 byline"
+    ]
+  }
+}

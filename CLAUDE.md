@@ -44,23 +44,33 @@ npm run check:funcs    # vercel build + count .func (fails > 11) — REQUIRED fo
 npm run release -- patch|minor|major [--items N]   # bump version + open empty release notes
 ```
 
-## Versioning & release notes (user rule, 2026-10-13)
+## Versioning & release notes (user rule 2026-10-13; story layout since 2026-12-19)
 
-**Every push of a user-visible change bumps the version, and the bump always
-carries its release notes — automatically, without being asked.** Before the
-commit: `npm run release -- minor` (new feature) or `patch` (fix/wording/docs
-the user sees); `major` only if the user says so. It bumps `package.json`
-(+ lock), prepends `src/data/releases.json` (`{version,date,id,items}`, date =
-today KST) and inserts EMPTY keys `guide.release.<id>.item1..N` in all four
-locales. Write the notes (KO first, then EN/zh-CN/zh-TW, user-facing language,
-one line per change) in the SAME commit. `release:check` (in `npm run build`,
-so also on Vercel) fails unless package.json version == newest release and every
-note is non-empty in every locale — never hand-edit the version. Purely internal
-changes (tests, refactors, CLAUDE.md) don't need a bump. The footer shows
-`v{__APP_VERSION__}` (from package.json via vite `define`); clicking it opens
-the Guide drawer on the release tab (`openReleaseNotes()` window event,
-`src/lib/releaseNotes.ts`). History 1.0.0–1.6.0 was numbered retroactively
-from the old date-keyed entries (ids `dYYMMDD` kept).
+Same system as the sibling `story` project. **Every push of a user-visible
+change bumps the version, and the bump always carries its release notes —
+automatically, without being asked.**
+
+1. `npm run release -- minor|patch [--items N]` (feature = minor, fix/wording =
+   patch, `major` only if the user says so). It bumps `package.json` (+ lock),
+   prepends `src/data/releases.json` (`{version,date,time,id,items}`, date/time =
+   now KST) and adds EMPTY notes to **`src/data/releaseNotes.json`**
+   (`{id: {ko, en, zh-TW, zh-CN: string[]}}` — notes are NOT locale keys).
+2. Write the notes, ko first, then en / zh-TW / zh-CN, one user-facing line per
+   change, in the SAME commit. `release:check` (in `npm run build`, so also on
+   Vercel) fails unless package.json version == newest release, dates/times are
+   non-increasing, and every language has exactly `items` non-empty notes (no
+   Hangul outside ko). Never hand-edit the version.
+3. Push (only with approval) → `git tag -a vX.Y.Z -m vX.Y.Z` on the release commit
+   → `git push origin vX.Y.Z` → check production shows the version.
+
+Purely internal changes (tests, refactors, CLAUDE.md) don't need a bump. The
+footer shows `v{__APP_VERSION__}`; clicking it opens the Guide drawer on the
+release tab (`openReleaseNotes()`, `src/lib/releaseNotes.ts` `releaseLines(id,
+lang)`, falls back to ko): one collapsible entry per version, newest open, the
+running version badged. History 1.0.0–1.6.0 was numbered retroactively (ids
+`dYYMMDD` kept; their missing times were filled from the release-notes commits in
+git log, 2026-12-19). Every release has an annotated tag `vX.Y.Z` (back-filled
+2026-12-19, tag date = commit date).
 
 Tests cover the pure conversion/math helpers only (no live API): `keyRange`,
 `beamRebarForm`, `columnRebarForm`, `wallRebarForm`, `rcBeamCheck`, `beamBoard`
