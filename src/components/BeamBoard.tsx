@@ -123,7 +123,7 @@ const MODE_LABEL: Record<BeamInputMode, string> = { all: "beam.modeAll", endCent
 export function BeamBoard() {
   const { t } = useI18n();
   const { payload: conn, lengthUnit } = useConn();
-  const { designCode, materialDB, gbGrade, twSmf, stressUnit } = useDesignCode();
+  const { designCode, materialDB, gbGrade, twSmf, stressUnit, modelInfo } = useDesignCode();
   // fck/fy/fyt state is MPa; kgf/cm² (Taiwan) is the code-paired ×10 view of it.
   const sk = stressUnit === "kgf/cm2" ? 10 : 1;
   const showStress = (v: string) => (v === "" || sk === 1 ? v : String(Math.round(Number(v) * sk * 1e6) / 1e6));
@@ -227,6 +227,10 @@ export function BeamBoard() {
   useEffect(() => setActionMsg(null), [selectedSid]);
 
   const family = formulaFamily(designCode);
+  // Gen NX's own BC-TABLE values follow the MODEL's design code (DCON), not the
+  // panel pick: St_Av_* changes meaning per code (bcDetail.ts avPerMm), so a
+  // hand-picked panel code must not decide how they are read.
+  const genFamily = modelInfo?.knownCode ? formulaFamily(modelInfo.dgnCode) : family;
   useEffect(() => {
     if (matTouched.current) return;
     const d = family === "TWN_ACI" ? ["28", "420", "420"] : family === "GB" ? ["30", "400", "400"] : ["24", "400", "400"];
@@ -272,7 +276,8 @@ export function BeamBoard() {
       // Once Gen NX's own detail values are on screen (saved + re-checked row),
       // drop the app warnings that duplicate a CHK_RBR item; they stay as the
       // preview before a save/re-check.
-      const covered = genDetailShown(sid) ? GEN_COVERED_KINDS[family] : null;
+      // Only when Gen NX checked against the same code the app warnings use.
+      const covered = genDetailShown(sid) && genFamily === family ? GEN_COVERED_KINDS[family] : null;
       const keep = <T extends { kind: string }>(d: T) => !covered?.has(d.kind);
       if (family === "KDS") {
         const issues = kdsBeamDetailing(...args).filter(keep).map((d) => ({ ...d, msgKey: d.kind === "sMax" && d.halved ? "board.detail.sMaxHalved" : `board.detail.${d.kind}` }));
@@ -287,7 +292,7 @@ export function BeamBoard() {
     }
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [family, order, rows, mat, materialDB, demand, gbGrade, twSmf]);
+  }, [family, genFamily, order, rows, mat, materialDB, demand, gbGrade, twSmf]);
 
   // 平法 (22G101-1) notation — GB models only; adds one board column.
   const showPingfa = family === "GB";
@@ -1027,7 +1032,7 @@ export function BeamBoard() {
             )}
 
             {/* --- Gen NX's own detailing values (CHK_RBR), saved + re-checked rows --- */}
-            {selectedSid && genDetailShown(selectedSid) && <GenDetailBlock demand={demand[selectedSid] || {}} family={family} />}
+            {selectedSid && genDetailShown(selectedSid) && <GenDetailBlock demand={demand[selectedSid] || {}} family={genFamily} />}
 
             {/* --- detailing rules (advisory; KDS or GB models) --- */}
             {(family === "KDS" || family === "GB" || family === "TWN_ACI") && selectedSid && detailing[selectedSid] && (

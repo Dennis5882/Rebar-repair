@@ -246,7 +246,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
    work PCs — and the old transition:none made every drawer snap open instantly,
    so no speed/curve change was ever visible to the user. The slide is the
    intended UX (the sibling story app does the same). */
-.guide-drawer-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--grid); background: var(--page); position: sticky; top: 0; }
+.guide-drawer-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--grid); background: var(--page); position: sticky; top: 0; z-index: 2; }
 .guide-drawer-tabs { display: flex; gap: 6px; }
 .guide-close { background: none; border: none; font-size: 20px; line-height: 1; cursor: pointer; color: var(--ink-2); padding: 2px 8px; }
 .guide-close:hover { color: var(--ink); }

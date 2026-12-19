@@ -1,4 +1,22 @@
 {
+  "v1_13_2": {
+    "ko": [
+      "보 편집창의 \"Gen NX 상세 검토\" 표가 설계기준 패널을 손으로 바꿔도 모델의 설계기준으로 스터럽 Av/s를 읽습니다(이전에는 값이 최대 150배까지 틀리게 보일 수 있었습니다).",
+      "릴리즈 노트를 아래로 내렸을 때 펼침 표시가 상단 탭 위로 비치던 문제를 고쳤습니다."
+    ],
+    "en": [
+      "The \"Gen NX detailing\" table in the beam editor now reads stirrup Av/s by the model's design code even if you change the design code panel by hand (before, the value could be shown up to 150 times off).",
+      "Fixed the expand arrow showing through the top tabs when scrolling the release notes."
+    ],
+    "zh-TW": [
+      "梁編輯視窗的「Gen NX 細部檢核」表，即使手動變更設計規範面板，也會依模型的設計規範讀取箍筋 Av/s（先前數值可能顯示錯誤，最多相差約 150 倍）。",
+      "修正捲動更新日誌時，展開箭頭透出到上方分頁的問題。"
+    ],
+    "zh-CN": [
+      "梁编辑窗口的“Gen NX 构造验算”表，即使手动更改设计规范面板，也会按模型的设计规范读取箍筋 Av/s（此前数值可能显示错误，最多相差约 150 倍）。",
+      "修正滚动更新日志时，展开箭头透到上方选项卡的问题。"
+    ]
+  },
   "v1_13_1": {
     "ko": [
       "릴리즈 노트를 버전별로 접고 펼 수 있습니다. 최신 버전만 열려 있고, 지금 쓰는 버전에 \"현재 버전\"이 표시됩니다.",
