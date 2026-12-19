@@ -150,8 +150,10 @@ route files under `api/`).
   CAPACITY_IRREGULARITY, *-REPORT. **Changing DCON wipes the analysis results**
   (boards show "run analysis first", storey table "no analysis result"). The
   storey strength differs per code (it is a code-dependent capacity). TWN
-  showed `CHK_STR` "OK" with `CHK_RBR` "P" on a weakened beam — the beam
-  verdict already treats a non-OK CHK_RBR as NG. `beam-sections` now drops
+  showed `CHK_STR` "OK" with `CHK_RBR` "P" on a weakened beam. **Until v1.13.0 the
+  beam verdict only failed on a literal "NG"**, so that beam (and a GB beam with
+  CHK_RBR "V", live 2026-12-19) read OK; `genVerdictFromDemand` now uses the
+  member rule (OK-prefix passes, any other meaningful value fails). `beam-sections` now drops
   elements MBTP types as non-BEAM (a 6 m × 3.5 m brace has dz < dxy and was
   listed as a beam section).
 - **`*-ANAL` (design-check perform) — RE-VERIFIED 2026-07-25: no longer hangs on
@@ -278,11 +280,14 @@ route files under `api/`).
 - **BC-TABLE detailing columns (v1.13.0, live 2026-12-13 on `tw_rebb_ST`):** CHK_RBR is Gen NX's own detailing
   check; its values come in `Top/Bot_rho_min|use|max` (%), `Top/Bot_s_max|use`, `St_s_max|use` and
   `St_Av_use|min`. The beam read now asks for them with UNIT `{KN, MM}` (Mu comes back in kN·mm and is divided by
-  1000; it matched a KN/M read on all six stations). **`St_Av_*` is Av/s with s taken in cm whatever DIST says**:
-  2-D13 @100 reads 0.254 under CM, 25.4 under MM and 0 under M. So MM ÷ 10 = mm²/mm (`src/lib/bcDetail.ts`).
-  The TWN Av,min matched 0.35·bw/fyt. The drawer's `GenDetailBlock` shows them for a saved, re-checked row, and the
-  app warnings that duplicate them (`GEN_COVERED_KINDS`) are hidden there. 1.2Mcr has no Gen NX column and stays.
-  GB `svMin` stays too. The KDS and GB meaning of `St_Av_*` has not been checked live.
+  1000; it matched a KN/M read on all six stations). **`St_Av_*` means something different per design code**
+  (UNIT MM): KDS = Av/s in mm²/mm (2-d20 @150 ⇒ 4.1893, Av,min 0.2625; live 2026-12-19); TWN = Av/s with s in cm,
+  so ÷10 (2-D13 @100 ⇒ 25.4; Av,min matched 0.35·bw/fyt; live 2026-12-13); GB = the area Av in mm² (628.4) with
+  no Av,min ("-"), so ÷ St_s_use. The server passes the raw values; `avPerMm(d, family)` in `src/lib/bcDetail.ts`
+  converts them, and other codes hide the row. GB also leaves the main-bar spacing blank, and KDS reports it at
+  I/J only. The drawer's `GenDetailBlock` shows them for a saved, re-checked row and hides rows Gen NX left empty.
+  The app warnings that duplicate them (`GEN_COVERED_KINDS`) are hidden there. 1.2Mcr has no Gen NX column and stays.
+  GB `svMin` stays too.
 - **`/doc/ANAL` answers (v1.13.0, `src/lib/analysisResult.ts`):** only a `message` ending in "command complete"
   is success. Per the SDK, Gen NX also answers HTTP 200 with "… Analysis failed.", "… Analysis is not allowed." or an
   empty message (nothing analysed), and the app used to show all of those as success. Live 2026-12-19 (Gen NX 2027,

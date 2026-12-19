@@ -686,6 +686,7 @@
   "guide.release.v1_13_0.item2": "Re-check messages no longer say a KDS 41 20 model is required; Taiwan and GB models are re-checked too.",
   "guide.release.v1_13_0.item3": "Beam drawer: a \"Gen NX detailing check\" table shows Gen NX's own values behind CHK_RBR at I/M/J (ρ against min–max, bar and stirrup spacing, stirrup Av/s). Once a row is saved and re-checked, the app's duplicate spacing and minimum-reinforcement warnings give way to it.",
   "guide.release.v1_13_0.item4": "\"Run analysis\" no longer reports success when Gen NX analysed nothing or the analysis failed; Gen NX's own message is shown instead.",
+  "guide.release.v1_13_0.item5": "A beam now reads NG when Gen NX fails it with a mode code (e.g. CHK_RBR \"V\" for too-wide stirrups, CHK_STR \"PM-\"), not only with a literal \"NG\"; columns, walls and braces already did.",
   "guide.release.v1_12_0.item1": "The beam editor now edits a 2nd bar layer (size and count) on the top and bottom faces. The estimate, the KDS/Taiwan/GB detailing warnings, GB crack width and 平法 notation include it (the clear gap between layers is taken as the code minimum).",
   "guide.release.v1_12_0.item2": "A 2nd layer without a 1st layer is blocked before saving, with a note (sent as is, that face's bars would not be saved).",
   "guide.release.v1_12_0.item3": "Gen NX 2027: beam results are read many elements per call, so a full recheck is much faster (98 sections: 55 s → 7 s); Taiwan/GB rechecks no longer stop at the KDS-only refusal; column/wall/brace result reads get a longer time limit.",

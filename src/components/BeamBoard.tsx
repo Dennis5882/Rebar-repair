@@ -1027,7 +1027,7 @@ export function BeamBoard() {
             )}
 
             {/* --- Gen NX's own detailing values (CHK_RBR), saved + re-checked rows --- */}
-            {selectedSid && genDetailShown(selectedSid) && <GenDetailBlock demand={demand[selectedSid] || {}} />}
+            {selectedSid && genDetailShown(selectedSid) && <GenDetailBlock demand={demand[selectedSid] || {}} family={family} />}
 
             {/* --- detailing rules (advisory; KDS or GB models) --- */}
             {(family === "KDS" || family === "GB" || family === "TWN_ACI") && selectedSid && detailing[selectedSid] && (

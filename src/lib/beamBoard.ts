@@ -39,11 +39,14 @@ export interface GenVerdict {
   ratFlex?: number;
   ratShear?: number;
 }
-// Only an explicit "OK"/"NG" is a verdict — Gen NX writes placeholders like "-"
-// or "N/A" for a station it didn't govern/check, and those must count as neither
-// (treating them as NG would flag a passing member).
+// Same rule as the column/wall reducer (memberCheck.ts): "OK…" passes, and any
+// other meaningful value fails. Gen NX writes a failure as a mode code, not "NG":
+// CHK_STR "PM-"/"V-", and CHK_RBR "V" for a too-wide stirrup (live 2026-12-19,
+// GB dummy, d20 @400 > s.max 350) or "P" (TWN). Placeholders "-", "----", "N/A"
+// and "" count as neither, since treating them as NG would flag a passing member.
+const isPlaceholder = (s: string): boolean => { const t = s.trim(); return t === "" || /^-+$/.test(t) || /^n\/?a$/i.test(t); };
 const isOk = (s?: string): boolean => s != null && /^ok/i.test(s.trim());
-const isNg = (s?: string): boolean => s != null && /ng/i.test(s.trim());
+const isNg = (s?: string): boolean => s != null && !isPlaceholder(s) && !isOk(s);
 export function genVerdictFromDemand(demand: DemandBySector): GenVerdict | null {
   let sawChk = false;
   let anyNg = false;

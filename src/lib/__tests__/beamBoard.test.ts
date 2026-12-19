@@ -57,6 +57,12 @@ describe("genVerdictFromDemand", () => {
     expect(v.ratFlex).toBeCloseTo(1.35, 6);
   });
 
+  it("is NG on a mode code, not only on literal 'NG' (live CHK_RBR 'V', CHK_STR 'PM-')", () => {
+    expect(genVerdictFromDemand({ I: { chk: "OK", chkRbr: "V", ratN: 0.59, ratV: 0.2 } })!.ok).toBe(false);
+    expect(genVerdictFromDemand({ I: { chk: "PM-", chkRbr: "OK", ratN: 1.2 } })!.ok).toBe(false);
+    expect(genVerdictFromDemand({ I: { chk: "OK", chkRbr: "----" } })!.ok).toBe(true);
+  });
+
   it("is NG when the rebar-detail check fails even though strength is OK", () => {
     const v = genVerdictFromDemand({ M: { chk: "OK", chkRbr: "NG", ratN: 0.4, ratV: 0.2 } })!;
     expect(v.ok).toBe(false);
