@@ -18,6 +18,8 @@ export function errText(t: TFn, res: ApiError): string | undefined {
       return t("js.err.emptyPayload");
     case "parse_error":
       return t("js.parseError");
+    case "analysis_empty":
+      return t("js.err.analysisEmpty");
     case "timeout":
       return t("js.err.timeout");
     case "report_bad_path":

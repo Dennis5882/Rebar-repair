@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { fetchMidas, getJson, resolveBase, setCorsPost } from "../server/midas.js";
+import { classifyAnalysis } from "../src/lib/analysisResult.js";
 
 // Three model-level operations that each hit a single MIDAS endpoint, merged
 // into ONE serverless function and dispatched on `action` in the POST body:
@@ -115,11 +116,11 @@ async function doAnalyze(res: VercelResponse, apiKey: string, base: string) {
     });
     if (!result.ok) return res.json({ ok: false, error: result.error });
     const data = result.data;
-    // /doc/ANAL returns HTTP 200 with an error body for a clean, fast failure
-    // (e.g. "Load information has not been entered for Analysis."). Surface it.
-    if (data && data.error && data.error.message) {
-      return res.json({ ok: false, error: data.error.message });
-    }
+    // /doc/ANAL answers HTTP 200 for failures too: an `error` body for a clean,
+    // fast refusal, or a `message` other than "command complete" (failed / not
+    // allowed / empty = nothing analysed). See src/lib/analysisResult.ts.
+    const outcome = classifyAnalysis(data);
+    if (!outcome.ok) return res.json(outcome);
     return res.json({ ok: true, data });
   } catch (e: any) {
     if (e?.name === "AbortError") return res.json({ ok: false, code: "timeout" });

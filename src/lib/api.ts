@@ -25,6 +25,8 @@ export type ErrorCode =
   | "http"
   | "parse_error"
   | "timeout"
+  // /doc/ANAL answered an empty message: Gen NX analysed nothing.
+  | "analysis_empty"
   // BC-ANAL precondition: a rebar/member edit invalidated the solve, so the
   // model needs "해석 실행" (/doc/ANAL) run before the design check can succeed.
   | "need_analysis"

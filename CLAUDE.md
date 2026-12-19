@@ -65,7 +65,7 @@ from the old date-keyed entries (ids `dYYMMDD` kept).
 Tests cover the pure conversion/math helpers only (no live API): `keyRange`,
 `beamRebarForm`, `columnRebarForm`, `wallRebarForm`, `rcBeamCheck`, `beamBoard`
 (`genVerdictFromDemand`), `memberCheck` (`memberVerdictFromRows` + the CC/WC/BRC
-table parsers), `rcCodePresets` (live-verified GB bar labels), `beamSteel` (2-layer As/centroid, GB layer gap), `kdsDetailing` (KDS stirrup spacing / Av,min / 1.2Mcr), `gbDetailingPingfa` (GB detailing + 平法), `gbSeismic` (GB seismic-grade tables + column/wall evaluators), `gbCrack` (GB 50010 7.1.2 crack width + BEAMFORCE parser), `gbMemberClass` (column position + 底部加强部位), `storyStrength` (CAPACITY_IRREGULARITY parser + JGJ 3 3.5.3 verdict), `wallSvg` (END_REBAR.NUM drawn per end), `modelMaterial` (bar family → material DB), `bcDetail` (BC-TABLE detailing columns, Av/s unit quirk). Add a test
+table parsers), `rcCodePresets` (live-verified GB bar labels), `beamSteel` (2-layer As/centroid, GB layer gap), `kdsDetailing` (KDS stirrup spacing / Av,min / 1.2Mcr), `gbDetailingPingfa` (GB detailing + 平法), `gbSeismic` (GB seismic-grade tables + column/wall evaluators), `gbCrack` (GB 50010 7.1.2 crack width + BEAMFORCE parser), `gbMemberClass` (column position + 底部加强部位), `storyStrength` (CAPACITY_IRREGULARITY parser + JGJ 3 3.5.3 verdict), `wallSvg` (END_REBAR.NUM drawn per end), `modelMaterial` (bar family → material DB), `bcDetail` (BC-TABLE detailing columns, Av/s unit quirk), `analysisResult` (/doc/ANAL success vs failure). Add a test
 alongside when you touch one of these. `apiLayout`
 guards the function budget structurally (no subdirs / no helper files / ≤11
 route files under `api/`).
@@ -283,6 +283,12 @@ route files under `api/`).
   The TWN Av,min matched 0.35·bw/fyt. The drawer's `GenDetailBlock` shows them for a saved, re-checked row, and the
   app warnings that duplicate them (`GEN_COVERED_KINDS`) are hidden there. 1.2Mcr has no Gen NX column and stays.
   GB `svMin` stays too. The KDS and GB meaning of `St_Av_*` has not been checked live.
+- **`/doc/ANAL` answers (v1.13.0, `src/lib/analysisResult.ts`):** only a `message` ending in "command complete"
+  is success. Per the SDK, Gen NX also answers HTTP 200 with "… Analysis failed.", "… Analysis is not allowed." or an
+  empty message (nothing analysed), and the app used to show all of those as success. Live 2026-12-19 (Gen NX 2027,
+  a copy of the dummy): intact ⇒ "MIDAS GEN NX command complete"; supports deleted ⇒ **HTTP 400** `{error:"… Analysis
+  was not run: [Error] Boundary Condition has not been defined."}`, which the app shows. The empty-message case was
+  not reproduced on 2027. Never send `/doc/ANAL` to an unsaved new document: Gen NX opens a blocking "Save As" box.
 - **Design code + rebar DB follow the model (v1.12.0)**: on connect, `api/model.ts` action `codes` reads
   `/db/DCON`, `/db/MATD` REBAR_CODENAME and the bar NAMEs stored in REB*. `src/lib/modelMaterial.ts` then picks
   the material DB in this order: bar-name family → MATD code (D = KS/CNS/JIS, P = EN/BS tie-break) → the design

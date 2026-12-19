@@ -515,6 +515,7 @@
   "js.err.unknownMemberType": "未知的构件类型：{memberType}",
   "js.err.missingKeyId": "请输入 Element/截面/Wall ID。",
   "js.err.emptyPayload": "配筋值为空。",
+  "js.err.analysisEmpty": "Gen NX 未进行任何分析（空响应）。请确认模型有支座与荷载；若含楼板，请先执行 Building Generation。",
   "js.err.timeout": "Gen NX 响应超时，请稍后重试。",
 
   "project.title": "项目概览",
@@ -684,6 +685,7 @@
   "guide.release.v1_13_0.item1": "重写使用说明：开始使用、保存 → 运行分析 → 重新验算的顺序、各设计规范的差异（KDS、TWN、GB，先打开模型所用规范）以及常见提示的处理方法。",
   "guide.release.v1_13_0.item2": "重新验算提示不再显示“需 KDS 41 20 模型”；台湾与 GB 模型同样可以重新验算。",
   "guide.release.v1_13_0.item3": "梁编辑窗口新增“Gen NX 构造验算”表，按 I・M・J 显示 CHK_RBR 判定所用的 Gen NX 数值（ρ 最小–最大、纵筋・箍筋间距、箍筋 Av/s）；保存并重新验算后，与之重复的应用提示（间距・最小配筋）不再显示。",
+  "guide.release.v1_13_0.item4": "修正 Gen NX 未进行分析或分析失败时，“运行分析”仍显示成功的问题；现在直接显示 Gen NX 的提示信息。",
   "guide.release.v1_12_0.item1": "梁编辑窗可输入并保存上部、底部第二排钢筋的规格与数量。预估承载力、KDS/台湾/GB 构造提示、GB 裂缝宽度与平法标注都会计入第二排（两排净间距按规范最小值假定）。",
   "guide.release.v1_12_0.item2": "只有第二排而没有第一排时，保存前会提示并阻止（直接发送会导致该侧钢筋未被保存）。",
   "guide.release.v1_12_0.item3": "适配 Gen NX 2027：梁结果改为多个单元一次读取，全部重新验算更快（98 个截面 55 秒 → 7 秒）；台湾/GB 模型的重新验算不再因仅限 KDS 的拒绝而中断；柱、墙、支撑结果读取的时限已放宽。",
